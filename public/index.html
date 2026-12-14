@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Shown while the app downloads; src/components/LoadingScreen.tsx carries on from it. */
+      body { background: #f6f5ff; }
+      #boot { margin: auto; position: relative; display: grid; place-items: center; width: 184px; height: 184px; transform: translateY(-55px); }
+      #boot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 7px solid #e5e2f5; border-top-color: #8f7bfe; border-right-color: #ff6b6b; animation: boot 1.1s linear infinite; }
+      @keyframes boot { to { transform: rotate(360deg); } }
+      @media (prefers-color-scheme: dark) { body { background: #131223; } #boot::before { border-color: #8f7bfe #ff6b6b #2f2d4a #2f2d4a; } }
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"><div id="boot" role="progressbar" aria-label="Loading Linglo"><svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="797.75 268 312 312"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="805" y1="271" x2="1080" y2="546"><stop stop-color="#8F7BFE"/><stop offset="1" stop-color="#5F4ED8"/></linearGradient></defs><path d="M890.5 270.5H1017A86 86 0 0 1 1103 356.5V440.5A86 86 0 0 1 1017 526.5H919.5L849 572.6Q838 579.5 841 567L856.3 518.5A86 86 0 0 1 804.5 440V356.5A86 86 0 0 1 890.5 270.5Z" fill="url(#g)"/><g fill="none" stroke-linecap="round"><path d="M893.75 349.5V443H965.75" stroke="#fff" stroke-width="39.5" stroke-linejoin="round"/><path d="M1039 420.5A29.5 29.5 0 0 1 1039 465.5" stroke="#FF6B6B" stroke-width="11"/><path d="M1052 401.5A47.5 47.5 0 0 1 1052 484.5" stroke="#FF6B6B" stroke-width="11" stroke-opacity=".58"/></g><circle cx="1015" cy="443" r="16" fill="#FF6B6B"/></svg></div></div>
+  </body>
+</html>

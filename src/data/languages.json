@@ -1,0 +1,12 @@
+[
+  {"id": "ja", "name": "Japanese", "nativeName": "日本語", "flag": "🇯🇵", "locale": "ja-JP"},
+  {"id": "ko", "name": "Korean", "nativeName": "한국어", "flag": "🇰🇷", "locale": "ko-KR"},
+  {"id": "es", "name": "Spanish", "nativeName": "Español", "flag": "🇪🇸", "locale": "es-ES"},
+  {"id": "fr", "name": "French", "nativeName": "Français", "flag": "🇫🇷", "locale": "fr-FR"},
+  {"id": "de", "name": "German", "nativeName": "Deutsch", "flag": "🇩🇪", "locale": "de-DE"},
+  {"id": "zh", "name": "Chinese", "nativeName": "中文", "flag": "🇨🇳", "locale": "zh-CN"},
+  {"id": "it", "name": "Italian", "nativeName": "Italiano", "flag": "🇮🇹", "locale": "it-IT"},
+  {"id": "pt", "name": "Portuguese", "nativeName": "Português", "flag": "🇧🇷", "locale": "pt-BR"},
+  {"id": "ar", "name": "Arabic", "nativeName": "العربية", "flag": "🇸🇦", "locale": "ar-SA", "rtl": true},
+  {"id": "en", "name": "English", "nativeName": "English", "flag": "🇬🇧", "locale": "en-US"}
+]

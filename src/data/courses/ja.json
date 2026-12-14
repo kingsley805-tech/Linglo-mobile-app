@@ -1,0 +1,923 @@
+{
+  "id": "ja-core",
+  "language": "ja",
+  "title": "Japanese",
+  "vocab": [
+    { "id": "v-watashi", "text": "私", "reading": "わたし", "meaning": { "en": "I, me", "es": "yo" }, "pos": "pronoun", "level": "N5", "example": "s1" },
+    { "id": "v-gakusei", "text": "学生", "reading": "がくせい", "meaning": { "en": "student", "es": "estudiante" }, "pos": "noun", "level": "N5", "example": "s1" },
+    { "id": "v-sensei", "text": "先生", "reading": "せんせい", "meaning": { "en": "teacher", "es": "profesor" }, "pos": "noun", "level": "N5", "example": "s2" },
+    { "id": "v-kaishain", "text": "会社員", "reading": "かいしゃいん", "meaning": { "en": "office worker", "es": "oficinista" }, "pos": "noun", "level": "N5", "example": "s3" },
+    { "id": "v-nihonjin", "text": "日本人", "reading": "にほんじん", "meaning": { "en": "Japanese person", "es": "persona japonesa" }, "pos": "noun", "level": "N5", "example": "s4" },
+    { "id": "v-tomodachi", "text": "友達", "reading": "ともだち", "meaning": { "en": "friend", "es": "amigo" }, "pos": "noun", "level": "N5", "example": "s12" },
+    { "id": "v-anata", "text": "あなた", "reading": "あなた", "meaning": { "en": "you", "es": "tú, usted" }, "pos": "pronoun", "level": "N5" },
+    { "id": "v-hito", "text": "人", "reading": "ひと", "meaning": { "en": "person", "es": "persona" }, "pos": "noun", "level": "N5" },
+    { "id": "v-kore", "text": "これ", "reading": "これ", "meaning": { "en": "this", "es": "esto" }, "pos": "pronoun", "level": "N5", "example": "s7" },
+    { "id": "v-nan", "text": "何", "reading": "なん", "meaning": { "en": "what", "es": "qué" }, "pos": "pronoun", "level": "N5", "example": "s8" },
+    { "id": "v-hon", "text": "本", "reading": "ほん", "meaning": { "en": "book", "es": "libro" }, "pos": "noun", "level": "N5", "example": "s7" },
+    { "id": "v-neko", "text": "猫", "reading": "ねこ", "meaning": { "en": "cat", "es": "gato" }, "pos": "noun", "level": "N5", "example": "s13" },
+    { "id": "v-inu", "text": "犬", "reading": "いぬ", "meaning": { "en": "dog", "es": "perro" }, "pos": "noun", "level": "N5", "example": "s13" },
+    { "id": "v-mizu", "text": "水", "reading": "みず", "meaning": { "en": "water", "es": "agua" }, "pos": "noun", "level": "N5", "example": "s14" },
+    { "id": "v-ocha", "text": "お茶", "reading": "おちゃ", "meaning": { "en": "tea", "es": "té" }, "pos": "noun", "level": "N5", "example": "s14" },
+    { "id": "v-koohii", "text": "コーヒー", "reading": "コーヒー", "meaning": { "en": "coffee", "es": "café" }, "pos": "noun", "level": "N5", "example": "s21" },
+    { "id": "v-namae", "text": "名前", "reading": "なまえ", "meaning": { "en": "name", "es": "nombre" }, "pos": "noun", "level": "N5", "example": "s11" },
+    { "id": "v-ohayou", "text": "おはようございます", "reading": "おはようございます", "meaning": { "en": "good morning", "es": "buenos días" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-konnichiwa", "text": "こんにちは", "reading": "こんにちは", "meaning": { "en": "hello, good afternoon", "es": "hola, buenas tardes" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-konbanwa", "text": "こんばんは", "reading": "こんばんは", "meaning": { "en": "good evening", "es": "buenas noches (al llegar)" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-oyasumi", "text": "おやすみなさい", "reading": "おやすみなさい", "meaning": { "en": "good night", "es": "buenas noches (al dormir)" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-sayounara", "text": "さようなら", "reading": "さようなら", "meaning": { "en": "goodbye", "es": "adiós" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-arigatou", "text": "ありがとうございます", "reading": "ありがとうございます", "meaning": { "en": "thank you", "es": "gracias" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-sumimasen", "text": "すみません", "reading": "すみません", "meaning": { "en": "excuse me, sorry", "es": "perdón, disculpe" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-hajimemashite", "text": "はじめまして", "reading": "はじめまして", "meaning": { "en": "nice to meet you", "es": "encantado de conocerte" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-yoroshiku", "text": "よろしくお願いします", "reading": "よろしくおねがいします", "meaning": { "en": "I look forward to knowing you", "es": "espero que nos llevemos bien" }, "pos": "greeting", "level": "N5" },
+    { "id": "v-genki", "text": "元気", "reading": "げんき", "meaning": { "en": "well, healthy", "es": "bien, con salud" }, "pos": "na-adjective", "level": "N5", "example": "s16" },
+    { "id": "v-nihon", "text": "日本", "reading": "にほん", "meaning": { "en": "Japan", "es": "Japón" }, "pos": "noun", "level": "N5" },
+    { "id": "v-eki", "text": "駅", "reading": "えき", "meaning": { "en": "station", "es": "estación" }, "pos": "noun", "level": "N5", "example": "s24" },
+    { "id": "v-gakkou", "text": "学校", "reading": "がっこう", "meaning": { "en": "school", "es": "escuela" }, "pos": "noun", "level": "N5", "example": "s25" },
+    { "id": "v-ichi", "text": "一", "reading": "いち", "meaning": { "en": "one", "es": "uno" }, "pos": "number", "level": "N5" },
+    { "id": "v-ni", "text": "二", "reading": "に", "meaning": { "en": "two", "es": "dos" }, "pos": "number", "level": "N5" },
+    { "id": "v-san", "text": "三", "reading": "さん", "meaning": { "en": "three", "es": "tres" }, "pos": "number", "level": "N5" },
+    { "id": "v-yon", "text": "四", "reading": "よん", "meaning": { "en": "four", "es": "cuatro" }, "pos": "number", "level": "N5" },
+    { "id": "v-go", "text": "五", "reading": "ご", "meaning": { "en": "five", "es": "cinco" }, "pos": "number", "level": "N5" },
+    { "id": "v-roku", "text": "六", "reading": "ろく", "meaning": { "en": "six", "es": "seis" }, "pos": "number", "level": "N5" },
+    { "id": "v-nana", "text": "七", "reading": "なな", "meaning": { "en": "seven", "es": "siete" }, "pos": "number", "level": "N5" },
+    { "id": "v-hachi", "text": "八", "reading": "はち", "meaning": { "en": "eight", "es": "ocho" }, "pos": "number", "level": "N5" },
+    { "id": "v-kyuu", "text": "九", "reading": "きゅう", "meaning": { "en": "nine", "es": "nueve" }, "pos": "number", "level": "N5" },
+    { "id": "v-juu", "text": "十", "reading": "じゅう", "meaning": { "en": "ten", "es": "diez" }, "pos": "number", "level": "N5" },
+    { "id": "v-ima", "text": "今", "reading": "いま", "meaning": { "en": "now", "es": "ahora" }, "pos": "noun", "level": "N5", "example": "s29" },
+    { "id": "v-kyou", "text": "今日", "reading": "きょう", "meaning": { "en": "today", "es": "hoy" }, "pos": "noun", "level": "N5", "example": "s32" },
+    { "id": "v-ashita", "text": "明日", "reading": "あした", "meaning": { "en": "tomorrow", "es": "mañana" }, "pos": "noun", "level": "N5", "example": "s33" },
+    { "id": "v-asa", "text": "朝", "reading": "あさ", "meaning": { "en": "morning", "es": "la mañana" }, "pos": "noun", "level": "N5" },
+    { "id": "v-yoru", "text": "夜", "reading": "よる", "meaning": { "en": "night", "es": "la noche" }, "pos": "noun", "level": "N5" },
+    { "id": "v-getsuyoubi", "text": "月曜日", "reading": "げつようび", "meaning": { "en": "Monday", "es": "lunes" }, "pos": "noun", "level": "N5", "example": "s32" },
+    { "id": "v-nichiyoubi", "text": "日曜日", "reading": "にちようび", "meaning": { "en": "Sunday", "es": "domingo" }, "pos": "noun", "level": "N5", "example": "s33" },
+    { "id": "v-tabemasu", "text": "食べます", "reading": "たべます", "meaning": { "en": "to eat", "es": "comer" }, "pos": "verb", "level": "N5", "example": "s40" },
+    { "id": "v-nomimasu", "text": "飲みます", "reading": "のみます", "meaning": { "en": "to drink", "es": "beber" }, "pos": "verb", "level": "N5", "example": "s53" },
+    { "id": "v-mimasu", "text": "見ます", "reading": "みます", "meaning": { "en": "to see, to watch", "es": "ver" }, "pos": "verb", "level": "N5", "example": "s41" },
+    { "id": "v-yomimasu", "text": "読みます", "reading": "よみます", "meaning": { "en": "to read", "es": "leer" }, "pos": "verb", "level": "N5", "example": "s59" },
+    { "id": "v-kikimasu", "text": "聞きます", "reading": "ききます", "meaning": { "en": "to listen", "es": "escuchar" }, "pos": "verb", "level": "N5", "example": "s42" },
+    { "id": "v-kakimasu", "text": "書きます", "reading": "かきます", "meaning": { "en": "to write", "es": "escribir" }, "pos": "verb", "level": "N5" },
+    { "id": "v-kaimasu", "text": "買います", "reading": "かいます", "meaning": { "en": "to buy", "es": "comprar" }, "pos": "verb", "level": "N5" },
+    { "id": "v-shimasu", "text": "します", "reading": "します", "meaning": { "en": "to do", "es": "hacer" }, "pos": "verb", "level": "N5" },
+    { "id": "v-gohan", "text": "ご飯", "reading": "ごはん", "meaning": { "en": "rice, meal", "es": "arroz, comida" }, "pos": "noun", "level": "N5", "example": "s60" },
+    { "id": "v-pan", "text": "パン", "reading": "パン", "meaning": { "en": "bread", "es": "pan" }, "pos": "noun", "level": "N5", "example": "s40" },
+    { "id": "v-sakana", "text": "魚", "reading": "さかな", "meaning": { "en": "fish", "es": "pescado" }, "pos": "noun", "level": "N5", "example": "s50" },
+    { "id": "v-niku", "text": "肉", "reading": "にく", "meaning": { "en": "meat", "es": "carne" }, "pos": "noun", "level": "N5", "example": "s43" },
+    { "id": "v-eiga", "text": "映画", "reading": "えいが", "meaning": { "en": "movie", "es": "película" }, "pos": "noun", "level": "N5", "example": "s41" },
+    { "id": "v-ongaku", "text": "音楽", "reading": "おんがく", "meaning": { "en": "music", "es": "música" }, "pos": "noun", "level": "N5", "example": "s42" },
+    { "id": "v-ikimasu", "text": "行きます", "reading": "いきます", "meaning": { "en": "to go", "es": "ir" }, "pos": "verb", "level": "N5", "example": "s55" },
+    { "id": "v-kimasu", "text": "来ます", "reading": "きます", "meaning": { "en": "to come", "es": "venir" }, "pos": "verb", "level": "N5" },
+    { "id": "v-kaerimasu", "text": "帰ります", "reading": "かえります", "meaning": { "en": "to go home", "es": "volver a casa" }, "pos": "verb", "level": "N5", "example": "s57" },
+    { "id": "v-aimasu", "text": "会います", "reading": "あいます", "meaning": { "en": "to meet", "es": "quedar, encontrarse" }, "pos": "verb", "level": "N5" },
+    { "id": "v-arimasu", "text": "あります", "reading": "あります", "meaning": { "en": "there is (a thing)", "es": "hay (cosas)" }, "pos": "verb", "level": "N5", "example": "s61" },
+    { "id": "v-imasu", "text": "います", "reading": "います", "meaning": { "en": "there is (a living thing)", "es": "hay (seres vivos)" }, "pos": "verb", "level": "N5", "example": "s62" },
+    { "id": "v-ie", "text": "家", "reading": "いえ", "meaning": { "en": "house, home", "es": "casa" }, "pos": "noun", "level": "N5", "example": "s60" },
+    { "id": "v-kaisha", "text": "会社", "reading": "かいしゃ", "meaning": { "en": "company, office", "es": "empresa, oficina" }, "pos": "noun", "level": "N5", "example": "s116" },
+    { "id": "v-mise", "text": "店", "reading": "みせ", "meaning": { "en": "shop", "es": "tienda" }, "pos": "noun", "level": "N5", "example": "s63" },
+    { "id": "v-byouin", "text": "病院", "reading": "びょういん", "meaning": { "en": "hospital", "es": "hospital" }, "pos": "noun", "level": "N5", "example": "s64" },
+    { "id": "v-kouen", "text": "公園", "reading": "こうえん", "meaning": { "en": "park", "es": "parque" }, "pos": "noun", "level": "N5", "example": "s59" },
+    { "id": "v-toukyou", "text": "東京", "reading": "とうきょう", "meaning": { "en": "Tokyo", "es": "Tokio" }, "pos": "noun", "level": "N5", "example": "s56" },
+    { "id": "v-densha", "text": "電車", "reading": "でんしゃ", "meaning": { "en": "train", "es": "tren" }, "pos": "noun", "level": "N5", "example": "s58" },
+    { "id": "v-basu", "text": "バス", "reading": "バス", "meaning": { "en": "bus", "es": "autobús" }, "pos": "noun", "level": "N5" },
+    { "id": "v-kuruma", "text": "車", "reading": "くるま", "meaning": { "en": "car", "es": "coche" }, "pos": "noun", "level": "N5" },
+    { "id": "v-ookii", "text": "大きい", "reading": "おおきい", "meaning": { "en": "big", "es": "grande" }, "pos": "i-adjective", "level": "N5", "example": "s69" },
+    { "id": "v-chiisai", "text": "小さい", "reading": "ちいさい", "meaning": { "en": "small", "es": "pequeño" }, "pos": "i-adjective", "level": "N5" },
+    { "id": "v-atarashii", "text": "新しい", "reading": "あたらしい", "meaning": { "en": "new", "es": "nuevo" }, "pos": "i-adjective", "level": "N5" },
+    { "id": "v-furui", "text": "古い", "reading": "ふるい", "meaning": { "en": "old", "es": "viejo, antiguo" }, "pos": "i-adjective", "level": "N5" },
+    { "id": "v-takai", "text": "高い", "reading": "たかい", "meaning": { "en": "expensive, tall", "es": "caro, alto" }, "pos": "i-adjective", "level": "N5", "example": "s82" },
+    { "id": "v-yasui", "text": "安い", "reading": "やすい", "meaning": { "en": "cheap", "es": "barato" }, "pos": "i-adjective", "level": "N5", "example": "s68" },
+    { "id": "v-oishii", "text": "おいしい", "reading": "おいしい", "meaning": { "en": "delicious", "es": "delicioso" }, "pos": "i-adjective", "level": "N5" },
+    { "id": "v-ii", "text": "いい", "reading": "いい", "meaning": { "en": "good", "es": "bueno" }, "pos": "i-adjective", "level": "N5", "example": "s54" },
+    { "id": "v-tanoshii", "text": "楽しい", "reading": "たのしい", "meaning": { "en": "fun", "es": "divertido" }, "pos": "i-adjective", "level": "N5" },
+    { "id": "v-atsui", "text": "暑い", "reading": "あつい", "meaning": { "en": "hot (weather)", "es": "caluroso" }, "pos": "i-adjective", "level": "N5" },
+    { "id": "v-samui", "text": "寒い", "reading": "さむい", "meaning": { "en": "cold (weather)", "es": "frío" }, "pos": "i-adjective", "level": "N5", "example": "s70" },
+    { "id": "v-kirei", "text": "きれい", "reading": "きれい", "meaning": { "en": "pretty, clean", "es": "bonito, limpio" }, "pos": "na-adjective", "level": "N5", "example": "s72" },
+    { "id": "v-shizuka", "text": "静か", "reading": "しずか", "meaning": { "en": "quiet", "es": "tranquilo" }, "pos": "na-adjective", "level": "N5", "example": "s71" },
+    { "id": "v-suki", "text": "好き", "reading": "すき", "meaning": { "en": "liked", "es": "que gusta" }, "pos": "na-adjective", "level": "N5", "example": "s74" },
+    { "id": "v-kaban", "text": "かばん", "reading": "かばん", "meaning": { "en": "bag", "es": "bolso" }, "pos": "noun", "level": "N5", "example": "s80" },
+    { "id": "v-ikura", "text": "いくら", "reading": "いくら", "meaning": { "en": "how much", "es": "cuánto cuesta" }, "pos": "question word", "level": "N5", "example": "s80" },
+    { "id": "v-kinou", "text": "昨日", "reading": "きのう", "meaning": { "en": "yesterday", "es": "ayer" }, "pos": "noun", "level": "N5", "example": "s85" },
+    { "id": "v-senshuu", "text": "先週", "reading": "せんしゅう", "meaning": { "en": "last week", "es": "la semana pasada" }, "pos": "noun", "level": "N5", "example": "s90" },
+    { "id": "v-shuumatsu", "text": "週末", "reading": "しゅうまつ", "meaning": { "en": "weekend", "es": "fin de semana" }, "pos": "noun", "level": "N5", "example": "s86" },
+    { "id": "v-kaimono", "text": "買い物", "reading": "かいもの", "meaning": { "en": "shopping", "es": "compras" }, "pos": "noun", "level": "N5" },
+    { "id": "v-ryokou", "text": "旅行", "reading": "りょこう", "meaning": { "en": "trip", "es": "viaje" }, "pos": "noun", "level": "N5", "example": "s91" },
+    { "id": "v-umi", "text": "海", "reading": "うみ", "meaning": { "en": "sea", "es": "mar" }, "pos": "noun", "level": "N5", "example": "s93" },
+    { "id": "v-yama", "text": "山", "reading": "やま", "meaning": { "en": "mountain", "es": "montaña" }, "pos": "noun", "level": "N5", "example": "s94" },
+    { "id": "v-shashin", "text": "写真", "reading": "しゃしん", "meaning": { "en": "photo", "es": "foto" }, "pos": "noun", "level": "N5", "example": "s104" },
+    { "id": "v-machimasu", "text": "待ちます", "reading": "まちます", "meaning": { "en": "to wait", "es": "esperar" }, "pos": "verb", "level": "N5", "example": "s97" },
+    { "id": "v-hanashimasu", "text": "話します", "reading": "はなします", "meaning": { "en": "to speak", "es": "hablar" }, "pos": "verb", "level": "N5", "example": "s107" },
+    { "id": "v-suwarimasu", "text": "座ります", "reading": "すわります", "meaning": { "en": "to sit down", "es": "sentarse" }, "pos": "verb", "level": "N5", "example": "s103" },
+    { "id": "v-tetsudaimasu", "text": "手伝います", "reading": "てつだいます", "meaning": { "en": "to help", "es": "ayudar" }, "pos": "verb", "level": "N5" },
+    { "id": "v-oshiemasu", "text": "教えます", "reading": "おしえます", "meaning": { "en": "to teach, to tell", "es": "enseñar, decir" }, "pos": "verb", "level": "N5" },
+    { "id": "v-wakarimasu", "text": "わかります", "reading": "わかります", "meaning": { "en": "to understand", "es": "entender" }, "pos": "verb", "level": "N5" },
+    { "id": "v-yukkuri", "text": "ゆっくり", "reading": "ゆっくり", "meaning": { "en": "slowly", "es": "despacio" }, "pos": "adverb", "level": "N5", "example": "s99" },
+    { "id": "v-mouichido", "text": "もう一度", "reading": "もういちど", "meaning": { "en": "once more", "es": "otra vez" }, "pos": "adverb", "level": "N5", "example": "s98" },
+    { "id": "v-kazoku", "text": "家族", "reading": "かぞく", "meaning": { "en": "family", "es": "familia" }, "pos": "noun", "level": "N5" },
+    { "id": "v-haha", "text": "母", "reading": "はは", "meaning": { "en": "(my) mother", "es": "(mi) madre" }, "pos": "noun", "level": "N5", "example": "s117" },
+    { "id": "v-chichi", "text": "父", "reading": "ちち", "meaning": { "en": "(my) father", "es": "(mi) padre" }, "pos": "noun", "level": "N5", "example": "s119" },
+    { "id": "v-ani", "text": "兄", "reading": "あに", "meaning": { "en": "(my) older brother", "es": "(mi) hermano mayor" }, "pos": "noun", "level": "N5" },
+    { "id": "v-ane", "text": "姉", "reading": "あね", "meaning": { "en": "(my) older sister", "es": "(mi) hermana mayor" }, "pos": "noun", "level": "N5" },
+    { "id": "v-otouto", "text": "弟", "reading": "おとうと", "meaning": { "en": "younger brother", "es": "hermano menor" }, "pos": "noun", "level": "N5" },
+    { "id": "v-imouto", "text": "妹", "reading": "いもうと", "meaning": { "en": "younger sister", "es": "hermana menor" }, "pos": "noun", "level": "N5" },
+    { "id": "v-kodomo", "text": "子供", "reading": "こども", "meaning": { "en": "child", "es": "niño" }, "pos": "noun", "level": "N5" },
+    { "id": "v-shigoto", "text": "仕事", "reading": "しごと", "meaning": { "en": "work, job", "es": "trabajo" }, "pos": "noun", "level": "N5" },
+    { "id": "v-benkyou", "text": "勉強", "reading": "べんきょう", "meaning": { "en": "study", "es": "estudio" }, "pos": "noun", "level": "N5" },
+    { "id": "v-nihongo", "text": "日本語", "reading": "にほんご", "meaning": { "en": "Japanese language", "es": "japonés (idioma)" }, "pos": "noun", "level": "N5", "example": "s114" },
+    { "id": "v-eigo", "text": "英語", "reading": "えいご", "meaning": { "en": "English language", "es": "inglés (idioma)" }, "pos": "noun", "level": "N5" },
+    { "id": "v-natsuyasumi", "text": "夏休み", "reading": "なつやすみ", "meaning": { "en": "summer vacation", "es": "vacaciones de verano" }, "pos": "noun", "level": "N5", "example": "s120" }
+  ],
+  "sentences": [
+    { "id": "s1", "jp": "私[わたし] は 学生[がくせい] です 。", "translations": { "en": "I am a student.", "es": "Soy estudiante." } },
+    { "id": "s2", "jp": "田中[たなか] さん は 先生[せんせい] です 。", "translations": { "en": "Mr. Tanaka is a teacher.", "es": "El señor Tanaka es profesor." } },
+    { "id": "s3", "jp": "私[わたし] は 会社員[かいしゃいん] です 。", "translations": { "en": "I am an office worker.", "es": "Soy oficinista." } },
+    { "id": "s4", "jp": "先生[せんせい] は 日本人[にほんじん] です 。", "translations": { "en": "The teacher is Japanese.", "es": "El profesor es japonés." } },
+    { "id": "s5", "jp": "あなた は 学生[がくせい] です か 。", "translations": { "en": "Are you a student?", "es": "¿Eres estudiante?" } },
+    { "id": "s6", "jp": "はい 、 学生[がくせい] です 。", "translations": { "en": "Yes, I'm a student.", "es": "Sí, soy estudiante." } },
+    { "id": "s7", "jp": "これ は 本[ほん] です 。", "translations": { "en": "This is a book.", "es": "Esto es un libro." } },
+    { "id": "s8", "jp": "これ は 何[なん] です か 。", "translations": { "en": "What is this?", "es": "¿Qué es esto?" } },
+    { "id": "s9", "jp": "私[わたし] は 先生[せんせい] じゃないです 。", "translations": { "en": "I am not a teacher.", "es": "No soy profesor." } },
+    { "id": "s10", "jp": "これ は 私[わたし] の 本[ほん] です 。", "translations": { "en": "This is my book.", "es": "Este es mi libro." } },
+    { "id": "s11", "jp": "私[わたし] の 名前[なまえ] は マリア です 。", "translations": { "en": "My name is Maria.", "es": "Me llamo María." } },
+    { "id": "s12", "jp": "田中[たなか] さん は 私[わたし] の 友達[ともだち] です 。", "translations": { "en": "Tanaka is my friend.", "es": "Tanaka es mi amigo." } },
+    { "id": "s13", "jp": "犬[いぬ] じゃないです 。 猫[ねこ] です 。", "translations": { "en": "It's not a dog. It's a cat.", "es": "No es un perro. Es un gato." } },
+    { "id": "s14", "jp": "これ は 水[みず] です か 、 お茶[おちゃ] です か 。", "translations": { "en": "Is this water or tea?", "es": "¿Esto es agua o té?" } },
+    { "id": "s15", "jp": "いいえ 、 学生[がくせい] じゃないです 。", "translations": { "en": "No, I'm not a student.", "es": "No, no soy estudiante." } },
+    { "id": "s16", "jp": "お元気[おげんき] です か 。", "translations": { "en": "How are you?", "es": "¿Cómo estás?" } },
+    { "id": "s17", "jp": "はじめまして 。 マリア です 。", "translations": { "en": "Nice to meet you. I'm Maria.", "es": "Encantada. Soy María." } },
+    { "id": "s18", "jp": "はじめまして 。 田中[たなか] です 。", "translations": { "en": "Nice to meet you. I'm Tanaka.", "es": "Encantado. Soy Tanaka." } },
+    { "id": "s19", "jp": "田中[たなか] さん は 学生[がくせい] です か 。", "translations": { "en": "Are you a student, Tanaka?", "es": "Tanaka, ¿eres estudiante?" } },
+    { "id": "s20", "jp": "よろしくお願いします[よろしくおねがいします] 。", "translations": { "en": "I look forward to knowing you.", "es": "Espero que nos llevemos bien." } },
+    { "id": "s21", "jp": "こんにちは 。 コーヒー を お願いします[おねがいします] 。", "translations": { "en": "Hello. A coffee, please.", "es": "Hola. Un café, por favor." } },
+    { "id": "s22", "jp": "はい 、 コーヒー です ね 。 どうぞ 。", "translations": { "en": "Sure, a coffee. Here you go.", "es": "Claro, un café. Aquí tiene." } },
+    { "id": "s23", "jp": "ありがとうございます 。", "translations": { "en": "Thank you very much.", "es": "Muchas gracias." } },
+    { "id": "s24", "jp": "すみません 。 駅[えき] は どこ です か 。", "translations": { "en": "Excuse me. Where is the station?", "es": "Perdone. ¿Dónde está la estación?" } },
+    { "id": "s25", "jp": "これ は 私[わたし] の 学校[がっこう] です 。", "translations": { "en": "This is my school.", "es": "Esta es mi escuela." } },
+    { "id": "s26", "jp": "おはようございます 、 先生[せんせい] 。", "translations": { "en": "Good morning, teacher. (polite)", "es": "Buenos días, profesor. (formal)" } },
+    { "id": "s27", "jp": "おはよう 、 マリア さん 。", "translations": { "en": "Morning, Maria. (casual)", "es": "Buenos días, María. (informal)" } },
+    { "id": "s28", "jp": "こんにちは 。", "translations": { "en": "Hello.", "es": "Hola." } },
+    { "id": "s29", "jp": "今[いま] 何時[なんじ] です か 。", "translations": { "en": "What time is it now?", "es": "¿Qué hora es ahora?" } },
+    { "id": "s30", "jp": "七時[しちじ] です 。", "translations": { "en": "It's seven o'clock.", "es": "Son las siete." } },
+    { "id": "s31", "jp": "九時[くじ] 半[はん] です 。", "translations": { "en": "It's half past nine.", "es": "Son las nueve y media." } },
+    { "id": "s32", "jp": "今日[きょう] は 月曜日[げつようび] です 。", "translations": { "en": "Today is Monday.", "es": "Hoy es lunes." } },
+    { "id": "s33", "jp": "明日[あした] は 日曜日[にちようび] です か 。", "translations": { "en": "Is tomorrow Sunday?", "es": "¿Mañana es domingo?" } },
+    { "id": "s34", "jp": "田中[たなか] さん も 学生[がくせい] です 。", "translations": { "en": "Tanaka is a student too.", "es": "Tanaka también es estudiante." } },
+    { "id": "s35", "jp": "私[わたし] も コーヒー を お願いします[おねがいします] 。", "translations": { "en": "A coffee for me too, please.", "es": "Un café para mí también, por favor." } },
+    { "id": "s36", "jp": "それ も 私[わたし] の 本[ほん] です 。", "translations": { "en": "That is my book too.", "es": "Ese también es mi libro." } },
+    { "id": "s37", "jp": "すみません 。 今[いま] 何時[なんじ] です か 。", "translations": { "en": "Excuse me. What time is it?", "es": "Perdone. ¿Qué hora es?" } },
+    { "id": "s38", "jp": "三時[さんじ] です 。", "translations": { "en": "It's three o'clock.", "es": "Son las tres." } },
+    { "id": "s39", "jp": "どういたしまして 。", "translations": { "en": "You're welcome.", "es": "De nada." } },
+    { "id": "s40", "jp": "パン を 食べます[たべます] 。", "translations": { "en": "I eat bread.", "es": "Como pan." } },
+    { "id": "s41", "jp": "私[わたし] は 映画[えいが] を 見ます[みます] 。", "translations": { "en": "I watch movies.", "es": "Veo películas." } },
+    { "id": "s42", "jp": "音楽[おんがく] を 聞きます[ききます] 。", "translations": { "en": "I listen to music.", "es": "Escucho música." } },
+    { "id": "s43", "jp": "肉[にく] を 食べません[たべません] 。", "translations": { "en": "I don't eat meat.", "es": "No como carne." } },
+    { "id": "s44", "jp": "コーヒー を 飲みます[のみます] か 。", "translations": { "en": "Do you drink coffee?", "es": "¿Bebes café?" } },
+    { "id": "s45", "jp": "いいえ 、 飲みません[のみません] 。", "translations": { "en": "No, I don't drink it.", "es": "No, no bebo." } },
+    { "id": "s46", "jp": "映画[えいが] を 見ましょう[みましょう] 。", "translations": { "en": "Let's watch a movie.", "es": "Veamos una película." } },
+    { "id": "s47", "jp": "一緒に[いっしょに] 食べましょう[たべましょう] 。", "translations": { "en": "Let's eat together.", "es": "Comamos juntos." } },
+    { "id": "s48", "jp": "お茶[おちゃ] を 飲みましょう[のみましょう] 。", "translations": { "en": "Let's drink some tea.", "es": "Tomemos té." } },
+    { "id": "s49", "jp": "何[なに] を 食べます[たべます] か 。", "translations": { "en": "What will you eat?", "es": "¿Qué vas a comer?" } },
+    { "id": "s50", "jp": "魚[さかな] を 食べます[たべます] 。", "translations": { "en": "I'll have fish.", "es": "Voy a comer pescado." } },
+    { "id": "s51", "jp": "パン を 買います[かいます] 。", "translations": { "en": "I'll buy bread.", "es": "Voy a comprar pan." } },
+    { "id": "s52", "jp": "何[なに] を 飲みます[のみます] か 。", "translations": { "en": "What will you drink?", "es": "¿Qué vas a beber?" } },
+    { "id": "s53", "jp": "お茶[おちゃ] を 飲みます[のみます] 。", "translations": { "en": "I'll have tea.", "es": "Voy a beber té." } },
+    { "id": "s54", "jp": "いい です ね 。", "translations": { "en": "Sounds good.", "es": "¡Qué bien!" } },
+    { "id": "s55", "jp": "学校[がっこう] に 行きます[いきます] 。", "translations": { "en": "I go to school.", "es": "Voy a la escuela." } },
+    { "id": "s56", "jp": "明日[あした] 、 東京[とうきょう] に 行きます[いきます] 。", "translations": { "en": "Tomorrow I'm going to Tokyo.", "es": "Mañana voy a Tokio." } },
+    { "id": "s57", "jp": "六時[ろくじ] に 帰ります[かえります] 。", "translations": { "en": "I go home at six.", "es": "Vuelvo a casa a las seis." } },
+    { "id": "s58", "jp": "電車[でんしゃ] で 行きます[いきます] 。", "translations": { "en": "I go by train.", "es": "Voy en tren." } },
+    { "id": "s59", "jp": "公園[こうえん] で 本[ほん] を 読みます[よみます] 。", "translations": { "en": "I read books in the park.", "es": "Leo libros en el parque." } },
+    { "id": "s60", "jp": "家[いえ] で ご飯[ごはん] を 食べます[たべます] 。", "translations": { "en": "I eat at home.", "es": "Como en casa." } },
+    { "id": "s61", "jp": "ここ に 本[ほん] が あります 。", "translations": { "en": "There is a book here.", "es": "Aquí hay un libro." } },
+    { "id": "s62", "jp": "公園[こうえん] に 犬[いぬ] が います 。", "translations": { "en": "There is a dog in the park.", "es": "Hay un perro en el parque." } },
+    { "id": "s63", "jp": "近く[ちかく] に 店[みせ] が あります か 。", "translations": { "en": "Is there a shop nearby?", "es": "¿Hay una tienda cerca?" } },
+    { "id": "s64", "jp": "すみません 。 近く[ちかく] に 病院[びょういん] が あります か 。", "translations": { "en": "Excuse me. Is there a hospital nearby?", "es": "Perdone. ¿Hay un hospital cerca?" } },
+    { "id": "s65", "jp": "はい 、 駅[えき] の 近く[ちかく] に あります 。", "translations": { "en": "Yes, there's one near the station.", "es": "Sí, hay uno cerca de la estación." } },
+    { "id": "s66", "jp": "駅[えき] は どこ です か 。", "translations": { "en": "Where is the station?", "es": "¿Dónde está la estación?" } },
+    { "id": "s67", "jp": "あそこ です 。", "translations": { "en": "It's over there.", "es": "Está allí." } },
+    { "id": "s68", "jp": "この 店[みせ] は 安い[やすい] です 。", "translations": { "en": "This shop is cheap.", "es": "Esta tienda es barata." } },
+    { "id": "s69", "jp": "大きい[おおきい] 犬[いぬ] です 。", "translations": { "en": "It's a big dog.", "es": "Es un perro grande." } },
+    { "id": "s70", "jp": "今日[きょう] は 寒い[さむい] です ね 。", "translations": { "en": "It's cold today, isn't it?", "es": "Hoy hace frío, ¿verdad?" } },
+    { "id": "s71", "jp": "静か[しずか] な 公園[こうえん] です 。", "translations": { "en": "It's a quiet park.", "es": "Es un parque tranquilo." } },
+    { "id": "s72", "jp": "東京[とうきょう] は きれい です 。", "translations": { "en": "Tokyo is pretty.", "es": "Tokio es bonito." } },
+    { "id": "s73", "jp": "きれい な 花[はな] です 。", "translations": { "en": "They are pretty flowers.", "es": "Son flores bonitas." } },
+    { "id": "s74", "jp": "音楽[おんがく] が 好き[すき] です 。", "translations": { "en": "I like music.", "es": "Me gusta la música." } },
+    { "id": "s75", "jp": "猫[ねこ] が 好き[すき] です か 。", "translations": { "en": "Do you like cats?", "es": "¿Te gustan los gatos?" } },
+    { "id": "s76", "jp": "肉[にく] は 好き[すき] じゃないです 。", "translations": { "en": "I don't like meat.", "es": "No me gusta la carne." } },
+    { "id": "s77", "jp": "高くない[たかくない] です 。", "translations": { "en": "It's not expensive.", "es": "No es caro." } },
+    { "id": "s78", "jp": "この 犬[いぬ] は 大きくない[おおきくない] です 。", "translations": { "en": "This dog isn't big.", "es": "Este perro no es grande." } },
+    { "id": "s79", "jp": "今日[きょう] は 暑くない[あつくない] です 。", "translations": { "en": "It's not hot today.", "es": "Hoy no hace calor." } },
+    { "id": "s80", "jp": "この かばん は いくら です か 。", "translations": { "en": "How much is this bag?", "es": "¿Cuánto cuesta este bolso?" } },
+    { "id": "s81", "jp": "三千円[さんぜんえん] です 。", "translations": { "en": "It's three thousand yen.", "es": "Son tres mil yenes." } },
+    { "id": "s82", "jp": "ちょっと 高い[たかい] です ね 。", "translations": { "en": "It's a little expensive.", "es": "Es un poco caro." } },
+    { "id": "s83", "jp": "これ は 安い[やすい] です よ 。", "translations": { "en": "This one is cheap.", "es": "Este es barato." } },
+    { "id": "s84", "jp": "じゃあ 、 これ を ください 。", "translations": { "en": "Then I'll take this one, please.", "es": "Entonces, deme este, por favor." } },
+    { "id": "s85", "jp": "昨日[きのう] 、 映画[えいが] を 見ました[みました] 。", "translations": { "en": "I watched a movie yesterday.", "es": "Ayer vi una película." } },
+    { "id": "s86", "jp": "週末[しゅうまつ] に 何[なに] を しました か 。", "translations": { "en": "What did you do on the weekend?", "es": "¿Qué hiciste el fin de semana?" } },
+    { "id": "s87", "jp": "友達[ともだち] に 会いました[あいました] 。", "translations": { "en": "I met a friend.", "es": "Quedé con un amigo." } },
+    { "id": "s88", "jp": "昨日[きのう] は 勉強[べんきょう] を しませんでした 。", "translations": { "en": "I didn't study yesterday.", "es": "Ayer no estudié." } },
+    { "id": "s89", "jp": "何[なに] も 食べませんでした[たべませんでした] 。", "translations": { "en": "I didn't eat anything.", "es": "No comí nada." } },
+    { "id": "s90", "jp": "先週[せんしゅう] は 海[うみ] に 行きませんでした[いきませんでした] 。", "translations": { "en": "I didn't go to the sea last week.", "es": "La semana pasada no fui al mar." } },
+    { "id": "s91", "jp": "旅行[りょこう] は 楽しかった[たのしかった] です 。", "translations": { "en": "The trip was fun.", "es": "El viaje fue divertido." } },
+    { "id": "s92", "jp": "ご飯[ごはん] は おいしかった です 。", "translations": { "en": "The meal was delicious.", "es": "La comida estaba deliciosa." } },
+    { "id": "s93", "jp": "海[うみ] は きれい でした 。", "translations": { "en": "The sea was beautiful.", "es": "El mar estaba precioso." } },
+    { "id": "s94", "jp": "山[やま] に 行きました[いきました] 。", "translations": { "en": "I went to the mountains.", "es": "Fui a la montaña." } },
+    { "id": "s95", "jp": "どう でした か 。", "translations": { "en": "How was it?", "es": "¿Qué tal estuvo?" } },
+    { "id": "s96", "jp": "とても 楽しかった[たのしかった] です 。", "translations": { "en": "It was a lot of fun.", "es": "Fue muy divertido." } },
+    { "id": "s97", "jp": "ちょっと 待ってください[まってください] 。", "translations": { "en": "Wait a moment, please.", "es": "Espera un momento, por favor." } },
+    { "id": "s98", "jp": "もう一度[もういちど] 言ってください[いってください] 。", "translations": { "en": "Please say it once more.", "es": "Dilo otra vez, por favor." } },
+    { "id": "s99", "jp": "ゆっくり 話してください[はなしてください] 。", "translations": { "en": "Please speak slowly.", "es": "Habla despacio, por favor." } },
+    { "id": "s100", "jp": "今[いま] 、 本[ほん] を 読んでいます[よんでいます] 。", "translations": { "en": "I'm reading a book now.", "es": "Ahora estoy leyendo un libro." } },
+    { "id": "s101", "jp": "何[なに] を しています か 。", "translations": { "en": "What are you doing?", "es": "¿Qué estás haciendo?" } },
+    { "id": "s102", "jp": "雨[あめ] が 降っています[ふっています] 。", "translations": { "en": "It's raining.", "es": "Está lloviendo." } },
+    { "id": "s103", "jp": "ここ に 座って[すわって] も いい です か 。", "translations": { "en": "May I sit here?", "es": "¿Puedo sentarme aquí?" } },
+    { "id": "s104", "jp": "写真[しゃしん] を 撮って[とって] も いい です か 。", "translations": { "en": "May I take a photo?", "es": "¿Puedo hacer una foto?" } },
+    { "id": "s105", "jp": "はい 、 いい です よ 。", "translations": { "en": "Yes, that's fine.", "es": "Sí, claro." } },
+    { "id": "s106", "jp": "先生[せんせい] 、 もう一度[もういちど] お願いします[おねがいします] 。", "translations": { "en": "Once more please, teacher.", "es": "Otra vez, por favor, profesor." } },
+    { "id": "s107", "jp": "はい 。 ゆっくり 話します[はなします] 。", "translations": { "en": "Sure. I'll speak slowly.", "es": "Vale. Hablaré despacio." } },
+    { "id": "s108", "jp": "これ は 何[なん] と 読みます[よみます] か 。", "translations": { "en": "How do you read this?", "es": "¿Cómo se lee esto?" } },
+    { "id": "s109", "jp": "みず と 読みます[よみます] 。", "translations": { "en": "You read it \"mizu\".", "es": "Se lee «mizu»." } },
+    { "id": "s110", "jp": "わかりました 。 ありがとうございます 。", "translations": { "en": "I understand. Thank you.", "es": "Entendido. Gracias." } },
+    { "id": "s111", "jp": "日本[にほん] に 行きたい[いきたい] です 。", "translations": { "en": "I want to go to Japan.", "es": "Quiero ir a Japón." } },
+    { "id": "s112", "jp": "何[なに] を 食べたい[たべたい] です か 。", "translations": { "en": "What do you want to eat?", "es": "¿Qué quieres comer?" } },
+    { "id": "s113", "jp": "今日[きょう] は 勉強[べんきょう] を したくない です 。", "translations": { "en": "I don't want to study today.", "es": "Hoy no quiero estudiar." } },
+    { "id": "s114", "jp": "日本[にほん] が 好き[すき] です から 、 日本語[にほんご] を 勉強します[べんきょうします] 。", "translations": { "en": "I study Japanese because I like Japan.", "es": "Estudio japonés porque me gusta Japón." } },
+    { "id": "s115", "jp": "寒い[さむい] です から 、 家[いえ] に います 。", "translations": { "en": "It's cold, so I'm staying home.", "es": "Hace frío, así que me quedo en casa." } },
+    { "id": "s116", "jp": "明日[あした] は 日曜日[にちようび] です から 、 会社[かいしゃ] に 行きません[いきません] 。", "translations": { "en": "Tomorrow is Sunday, so I'm not going to the office.", "es": "Mañana es domingo, así que no voy a la oficina." } },
+    { "id": "s117", "jp": "母[はは] は 先生[せんせい] です 。", "translations": { "en": "My mother is a teacher.", "es": "Mi madre es profesora." } },
+    { "id": "s118", "jp": "お母さん[おかあさん] は お元気[おげんき] です か 。", "translations": { "en": "How is your mother?", "es": "¿Cómo está tu madre?" } },
+    { "id": "s119", "jp": "父[ちち] は 会社員[かいしゃいん] です 。", "translations": { "en": "My father is an office worker.", "es": "Mi padre es oficinista." } },
+    { "id": "s120", "jp": "夏休み[なつやすみ] に どこ に 行きたい[いきたい] です か 。", "translations": { "en": "Where do you want to go for summer vacation?", "es": "¿Adónde quieres ir en las vacaciones de verano?" } },
+    { "id": "s121", "jp": "どうして です か 。", "translations": { "en": "Why is that?", "es": "¿Por qué?" } },
+    { "id": "s122", "jp": "日本語[にほんご] を 話したい[はなしたい] です から 。", "translations": { "en": "Because I want to speak Japanese.", "es": "Porque quiero hablar japonés." } },
+    { "id": "s123", "jp": "頑張ってください[がんばってください] 。", "translations": { "en": "Good luck, do your best!", "es": "¡Mucho ánimo!" } }
+  ],
+  "grammar": [
+    {
+      "id": "g-wa-desu",
+      "title": "〜は〜です",
+      "level": "N5",
+      "meaning": { "en": "A is B", "es": "A es B" },
+      "explanation": { "en": "は marks what you are talking about: the topic. です closes the sentence politely, like \"is\" or \"am\". The particle は is written with the kana \"ha\" but pronounced \"wa\".", "es": "は marca de qué estás hablando: el tema. です cierra la frase con cortesía, como «es» o «soy». La partícula は se escribe con el kana «ha», pero se pronuncia «wa»." },
+      "examples": ["s1", "s2", "s4"],
+      "tip": { "en": "Topic + は, then what it is + です. Say は as \"wa\".", "es": "Tema + は, y luego lo que es + です. は se dice «wa»." }
+    },
+    {
+      "id": "g-ka",
+      "title": "〜ですか",
+      "level": "N5",
+      "meaning": { "en": "Is it …?", "es": "¿Es…?" },
+      "explanation": { "en": "Add か to the end of a sentence and it becomes a question. Nothing else moves, and you don't need a question mark. Answer with はい (yes) or いいえ (no).", "es": "Añade か al final de una frase y se convierte en pregunta. No se mueve nada más y no hace falta signo de interrogación. Responde con はい (sí) o いいえ (no)." },
+      "examples": ["s5", "s6", "s8"],
+      "tip": { "en": "Statement + か = question. Word order stays the same.", "es": "Frase + か = pregunta. El orden no cambia." }
+    },
+    {
+      "id": "g-janai",
+      "title": "〜じゃないです",
+      "level": "N5",
+      "meaning": { "en": "A is not B", "es": "A no es B" },
+      "explanation": { "en": "Swap です for じゃないです to say something is not so. In writing or formal speech you may meet ではありません, which means the same thing.", "es": "Cambia です por じゃないです para decir que algo no es así. Por escrito o en un registro formal verás ではありません, que significa lo mismo." },
+      "examples": ["s9", "s13", "s15"],
+      "tip": { "en": "です → じゃないです turns \"is\" into \"is not\".", "es": "です → じゃないです convierte «es» en «no es»." }
+    },
+    {
+      "id": "g-no",
+      "title": "〜の〜",
+      "level": "N5",
+      "meaning": { "en": "A's B", "es": "B de A" },
+      "explanation": { "en": "の links two nouns. The first one owns or describes the second: 私の本 is \"my book\". Think of it as an apostrophe-s.", "es": "の une dos sustantivos. El primero posee o describe al segundo: 私の本 es «mi libro». Es como «de», pero al revés." },
+      "examples": ["s10", "s11", "s12"],
+      "tip": { "en": "Owner + の + thing: 私の本 = my book.", "es": "Dueño + の + cosa: 私の本 = mi libro." }
+    },
+    {
+      "id": "g-polite",
+      "title": "Polite and casual",
+      "level": "N5",
+      "meaning": { "en": "Choosing the right greeting", "es": "Elegir el saludo adecuado" },
+      "explanation": { "en": "Many greetings have a short form for friends and family, and a longer form for teachers, strangers and work. おはよう is casual; おはようございます is polite. When unsure, use the longer one. さん after a name is polite too, but never add it to your own name.", "es": "Muchos saludos tienen una forma corta para amigos y familia, y otra más larga para profesores, desconocidos y el trabajo. おはよう es informal; おはようございます es formal. Si dudas, usa la larga. Añadir さん a un nombre también es cortés, pero nunca lo pongas en el tuyo." },
+      "examples": ["s26", "s27", "s23"],
+      "tip": { "en": "Not sure? The longer form is the polite one.", "es": "¿Dudas? La forma larga es la formal." }
+    },
+    {
+      "id": "g-ji",
+      "title": "〜時",
+      "level": "N5",
+      "meaning": { "en": "Telling the time", "es": "Decir la hora" },
+      "explanation": { "en": "Put 時 (じ) after a number for \"o'clock\", and add 半 (はん) for half past. Three hours sound a little different: 四時 is よじ, 七時 is しちじ and 九時 is くじ.", "es": "Pon 時 (じ) después de un número para decir la hora y añade 半 (はん) para «y media». Tres horas suenan distinto: 四時 es よじ, 七時 es しちじ y 九時 es くじ." },
+      "examples": ["s30", "s31", "s29"],
+      "tip": { "en": "Number + 時, then 半 for half past.", "es": "Número + 時, y 半 para «y media»." }
+    },
+    {
+      "id": "g-mo",
+      "title": "〜も",
+      "level": "N5",
+      "meaning": { "en": "also, too", "es": "también" },
+      "explanation": { "en": "Swap は for も to say the same thing is true of something else. Never use both together: 私も, not 私はも.", "es": "Cambia は por も para decir que lo mismo vale para otra cosa. Nunca los juntes: 私も, no 私はも." },
+      "examples": ["s34", "s36", "s35"],
+      "tip": { "en": "も replaces は and means \"too\".", "es": "も sustituye a は y significa «también»." }
+    },
+    {
+      "id": "g-wo",
+      "title": "〜を〜ます",
+      "level": "N5",
+      "meaning": { "en": "do something to something", "es": "hacer algo" },
+      "explanation": { "en": "を marks the thing an action is done to, and the verb comes last. Verbs ending in ます are polite and cover both habits and the future. を is pronounced \"o\".", "es": "を marca aquello sobre lo que recae la acción, y el verbo va al final. Los verbos en ます son formales y sirven para costumbres y para el futuro. を se pronuncia «o»." },
+      "examples": ["s40", "s41", "s42"],
+      "tip": { "en": "Thing + を, then the verb at the end.", "es": "Cosa + を, y el verbo al final." }
+    },
+    {
+      "id": "g-masen",
+      "title": "〜ません",
+      "level": "N5",
+      "meaning": { "en": "don't, won't", "es": "no (hacer algo)" },
+      "explanation": { "en": "Change ます to ません and the verb turns negative: 食べます \"I eat\", 食べません \"I don't eat\". It stays just as polite.", "es": "Cambia ます por ません y el verbo se vuelve negativo: 食べます «como», 食べません «no como». Sigue siendo igual de formal." },
+      "examples": ["s43", "s45", "s44"],
+      "tip": { "en": "ます → ません makes it negative.", "es": "ます → ません lo hace negativo." }
+    },
+    {
+      "id": "g-mashou",
+      "title": "〜ましょう",
+      "level": "N5",
+      "meaning": { "en": "let's …", "es": "hagamos…" },
+      "explanation": { "en": "Change ます to ましょう to suggest doing something together. Add 一緒に (いっしょに), \"together\", to sound extra friendly.", "es": "Cambia ます por ましょう para proponer hacer algo juntos. Añade 一緒に (いっしょに), «juntos», para sonar más amable." },
+      "examples": ["s48", "s46", "s47"],
+      "tip": { "en": "ます → ましょう means \"let's\".", "es": "ます → ましょう propone un plan." }
+    },
+    {
+      "id": "g-ni",
+      "title": "〜に",
+      "level": "N5",
+      "meaning": { "en": "to a place, at a time", "es": "a un lugar, a una hora" },
+      "explanation": { "en": "に points at a target. After a place it says where you are going; after a clock time it says when. Words like 今日 and 明日 don't need it.", "es": "に señala un destino. Tras un lugar indica adónde vas; tras una hora indica cuándo. Palabras como 今日 y 明日 no lo necesitan." },
+      "examples": ["s55", "s56", "s57"],
+      "tip": { "en": "Place + に + 行きます. Time + に too.", "es": "Lugar + に + 行きます. También hora + に." }
+    },
+    {
+      "id": "g-de",
+      "title": "〜で",
+      "level": "N5",
+      "meaning": { "en": "at a place, by means of", "es": "en un lugar, por medio de" },
+      "explanation": { "en": "で marks where an action happens (公園で読みます) or what you use to do it (電車で行きます). に is for where you are heading; で is for where you do something.", "es": "で marca dónde ocurre una acción (公園で読みます) o con qué la haces (電車で行きます). に es para el destino; で es para donde haces algo." },
+      "examples": ["s58", "s59", "s60"],
+      "tip": { "en": "Doing something there? で. Going there? に.", "es": "¿Haces algo allí? で. ¿Vas allí? に." }
+    },
+    {
+      "id": "g-arimasu",
+      "title": "〜があります・います",
+      "level": "N5",
+      "meaning": { "en": "there is …", "es": "hay…" },
+      "explanation": { "en": "Use あります for things and plants, and います for people and animals. The place takes に and what is there takes が.", "es": "Usa あります para cosas y plantas, e います para personas y animales. El lugar lleva に y lo que hay lleva が." },
+      "examples": ["s61", "s62", "s63"],
+      "tip": { "en": "Things: あります. Living things: います.", "es": "Cosas: あります. Seres vivos: います." }
+    },
+    {
+      "id": "g-iadj",
+      "title": "い-adjectives",
+      "level": "N5",
+      "meaning": { "en": "describing things", "es": "describir cosas" },
+      "explanation": { "en": "Adjectives ending in い go straight before a noun (大きい犬) or before です (安いです). この before a noun means \"this\".", "es": "Los adjetivos en い van justo delante del sustantivo (大きい犬) o delante de です (安いです). この delante de un sustantivo significa «este»." },
+      "examples": ["s69", "s68", "s70"],
+      "tip": { "en": "い-adjective + noun, nothing in between.", "es": "Adjetivo en い + sustantivo, sin nada en medio." }
+    },
+    {
+      "id": "g-naadj",
+      "title": "な-adjectives",
+      "level": "N5",
+      "meaning": { "en": "the other kind of adjective", "es": "el otro tipo de adjetivo" },
+      "explanation": { "en": "Some describing words need な before a noun: 静かな公園. Before です the な disappears: 静かです. きれい ends in い but belongs to this group.", "es": "Algunos adjetivos necesitan な delante del sustantivo: 静かな公園. Delante de です, な desaparece: 静かです. きれい acaba en い, pero es de este grupo." },
+      "examples": ["s71", "s73", "s72"],
+      "tip": { "en": "な before a noun, no な before です.", "es": "な delante del sustantivo; sin な delante de です." }
+    },
+    {
+      "id": "g-suki",
+      "title": "〜が好きです",
+      "level": "N5",
+      "meaning": { "en": "I like …", "es": "me gusta…" },
+      "explanation": { "en": "好き means \"liked\", so the thing you like takes が. To say you don't like something, use 好きじゃないです, often with は.", "es": "好き significa «que gusta», así que lo que te gusta lleva が. Para decir que no te gusta, usa 好きじゃないです, a menudo con は." },
+      "examples": ["s74", "s75", "s76"],
+      "tip": { "en": "The thing you like + が + 好きです.", "es": "Lo que te gusta + が + 好きです." }
+    },
+    {
+      "id": "g-kunai",
+      "title": "〜くないです",
+      "level": "N5",
+      "meaning": { "en": "is not (い-adjectives)", "es": "no es (adjetivos en い)" },
+      "explanation": { "en": "To make an い-adjective negative, replace the last い with くない: 高い → 高くない. One exception: いい becomes よくない.", "es": "Para negar un adjetivo en い, cambia la い final por くない: 高い → 高くない. Una excepción: いい pasa a よくない." },
+      "examples": ["s77", "s78", "s79"],
+      "tip": { "en": "Drop い, add くない.", "es": "Quita い y añade くない." }
+    },
+    {
+      "id": "g-mashita",
+      "title": "〜ました",
+      "level": "N5",
+      "meaning": { "en": "did something", "es": "hizo algo" },
+      "explanation": { "en": "Change ます to ました for the past. It doesn't change with who did it: 見ました is I saw, you saw or they saw.", "es": "Cambia ます por ました para el pasado. No cambia según la persona: 見ました es vi, viste o vieron." },
+      "examples": ["s87", "s85", "s86"],
+      "tip": { "en": "ます → ました makes it past.", "es": "ます → ました lo pone en pasado." }
+    },
+    {
+      "id": "g-masendeshita",
+      "title": "〜ませんでした",
+      "level": "N5",
+      "meaning": { "en": "didn't do something", "es": "no hizo algo" },
+      "explanation": { "en": "For the negative past, add でした to ません: 食べませんでした. With 何も it means \"nothing at all\".", "es": "Para el pasado negativo, añade でした a ません: 食べませんでした. Con 何も significa «nada en absoluto»." },
+      "examples": ["s90", "s88", "s89"],
+      "tip": { "en": "ません + でした = didn't.", "es": "ません + でした = pasado negativo." }
+    },
+    {
+      "id": "g-katta",
+      "title": "〜かった・でした",
+      "level": "N5",
+      "meaning": { "en": "was …", "es": "era, estaba…" },
+      "explanation": { "en": "い-adjectives carry the past themselves: 楽しい → 楽しかった. な-adjectives and nouns just change です to でした: きれいでした.", "es": "Los adjetivos en い llevan el pasado ellos mismos: 楽しい → 楽しかった. Los adjetivos en な y los sustantivos cambian です por でした: きれいでした." },
+      "examples": ["s91", "s92", "s93"],
+      "tip": { "en": "い → かった. Everything else: でした.", "es": "い → かった. Todo lo demás: でした." }
+    },
+    {
+      "id": "g-te",
+      "title": "〜てください",
+      "level": "N5",
+      "meaning": { "en": "please do …", "es": "por favor, haz…" },
+      "explanation": { "en": "The て-form links a verb to what follows, and て + ください asks someone to do it. Learn each one as you meet it: 待ちます → 待って, 話します → 話して.", "es": "La forma て une el verbo a lo que sigue, y て + ください pide a alguien que lo haga. Aprende cada una cuando aparezca: 待ちます → 待って, 話します → 話して." },
+      "examples": ["s97", "s98", "s99"],
+      "tip": { "en": "て-form + ください = please do it.", "es": "Forma て + ください = por favor, hazlo." }
+    },
+    {
+      "id": "g-teimasu",
+      "title": "〜ています",
+      "level": "N5",
+      "meaning": { "en": "is doing …", "es": "está haciendo…" },
+      "explanation": { "en": "て-form + います says an action is going on right now, like \"-ing\" in English.", "es": "Forma て + います dice que una acción está ocurriendo ahora, como «estar + -ndo»." },
+      "examples": ["s102", "s100", "s101"],
+      "tip": { "en": "て-form + います = doing it now.", "es": "Forma て + います = haciéndolo ahora." }
+    },
+    {
+      "id": "g-temoii",
+      "title": "〜てもいいですか",
+      "level": "N5",
+      "meaning": { "en": "may I …?", "es": "¿puedo…?" },
+      "explanation": { "en": "て-form + もいいですか asks for permission. A yes is はい、いいですよ. A gentle no is just ちょっと…", "es": "Forma て + もいいですか pide permiso. Un sí es はい、いいですよ. Un no amable es simplemente ちょっと…" },
+      "examples": ["s103", "s104", "s105"],
+      "tip": { "en": "て-form + もいいですか asks permission.", "es": "Forma て + もいいですか pide permiso." }
+    },
+    {
+      "id": "g-tai",
+      "title": "〜たいです",
+      "level": "N5",
+      "meaning": { "en": "want to …", "es": "querer…" },
+      "explanation": { "en": "Replace ます with たい to say what you want to do: 行きます → 行きたい. It then behaves like an い-adjective, so \"don't want to\" is たくない.", "es": "Cambia ます por たい para decir qué quieres hacer: 行きます → 行きたい. Se comporta como un adjetivo en い, así que «no querer» es たくない." },
+      "examples": ["s111", "s112", "s113"],
+      "tip": { "en": "ます → たい means \"want to\".", "es": "ます → たい significa «querer»." }
+    },
+    {
+      "id": "g-kara",
+      "title": "〜から",
+      "level": "N5",
+      "meaning": { "en": "because, so", "es": "porque, así que" },
+      "explanation": { "en": "Put から after a reason. The reason comes first and the result second, the opposite of \"because\" in English.", "es": "Pon から después de un motivo. Primero va el motivo y luego el resultado, al revés que «porque»." },
+      "examples": ["s115", "s114", "s116"],
+      "tip": { "en": "Reason + から, then the result.", "es": "Motivo + から, y luego el resultado." }
+    },
+    {
+      "id": "g-family",
+      "title": "My family, your family",
+      "level": "N5",
+      "meaning": { "en": "two sets of words", "es": "dos juegos de palabras" },
+      "explanation": { "en": "Japanese uses humble words for your own family and respectful ones for other people's. Your mother is 母 (はは) when you talk about her; someone else's is お母さん (おかあさん). In the same way 父 (ちち) pairs with お父さん (おとうさん).", "es": "El japonés usa palabras humildes para tu familia y respetuosas para la de los demás. Tu madre es 母 (はは) cuando hablas de ella; la de otra persona es お母さん (おかあさん). Igual con 父 (ちち) y お父さん (おとうさん)." },
+      "examples": ["s117", "s118", "s119"],
+      "tip": { "en": "Yours: 母, 父. Theirs: お母さん, お父さん.", "es": "Tuyos: 母, 父. De otros: お母さん, お父さん." }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d-meet",
+      "title": { "en": "First meeting", "es": "Primer encuentro" },
+      "scene": { "en": "Maria meets Tanaka at a language exchange. You are Maria.", "es": "María conoce a Tanaka en un intercambio de idiomas. Tú eres María." },
+      "lines": [
+        { "speaker": "Tanaka", "sentence": "s18" },
+        { "speaker": "Maria", "sentence": "s17", "yourTurn": true },
+        { "speaker": "Maria", "sentence": "s19", "yourTurn": true },
+        { "speaker": "Tanaka", "sentence": "s15" },
+        { "speaker": "Tanaka", "sentence": "s3" },
+        { "speaker": "Maria", "sentence": "s20", "yourTurn": true }
+      ]
+    },
+    {
+      "id": "d-cafe",
+      "title": { "en": "At the café", "es": "En la cafetería" },
+      "scene": { "en": "You order a coffee at a small café.", "es": "Pides un café en una cafetería pequeña." },
+      "lines": [
+        { "speaker": "Clerk", "sentence": "s28" },
+        { "speaker": "You", "sentence": "s21", "yourTurn": true },
+        { "speaker": "Clerk", "sentence": "s22" },
+        { "speaker": "You", "sentence": "s23", "yourTurn": true }
+      ]
+    },
+    {
+      "id": "d-time",
+      "title": { "en": "What time is it?", "es": "¿Qué hora es?" },
+      "scene": { "en": "Your phone has died, so you ask a passer-by for the time.", "es": "Te has quedado sin batería y preguntas la hora a alguien que pasa." },
+      "lines": [
+        { "speaker": "You", "sentence": "s37", "yourTurn": true },
+        { "speaker": "Stranger", "sentence": "s38" },
+        { "speaker": "You", "sentence": "s23", "yourTurn": true },
+        { "speaker": "Stranger", "sentence": "s39" }
+      ]
+    },
+    {
+      "id": "d-lunch",
+      "title": { "en": "Lunch with Tanaka", "es": "Comer con Tanaka" },
+      "scene": { "en": "You and Tanaka look at the menu together.", "es": "Tanaka y tú miráis el menú." },
+      "lines": [
+        { "speaker": "Tanaka", "sentence": "s49" },
+        { "speaker": "You", "sentence": "s50", "yourTurn": true },
+        { "speaker": "Tanaka", "sentence": "s52" },
+        { "speaker": "You", "sentence": "s53", "yourTurn": true },
+        { "speaker": "Tanaka", "sentence": "s54" }
+      ]
+    },
+    {
+      "id": "d-way",
+      "title": { "en": "Finding the hospital", "es": "Buscar el hospital" },
+      "scene": { "en": "You stop someone in the street to ask the way.", "es": "Paras a alguien en la calle para preguntar el camino." },
+      "lines": [
+        { "speaker": "You", "sentence": "s64", "yourTurn": true },
+        { "speaker": "Stranger", "sentence": "s65" },
+        { "speaker": "You", "sentence": "s66", "yourTurn": true },
+        { "speaker": "Stranger", "sentence": "s67" },
+        { "speaker": "You", "sentence": "s23", "yourTurn": true }
+      ]
+    },
+    {
+      "id": "d-shop",
+      "title": { "en": "Buying a bag", "es": "Comprar un bolso" },
+      "scene": { "en": "You have found a bag you like. Ask about the price.", "es": "Has encontrado un bolso que te gusta. Pregunta el precio." },
+      "lines": [
+        { "speaker": "You", "sentence": "s80", "yourTurn": true },
+        { "speaker": "Clerk", "sentence": "s81" },
+        { "speaker": "You", "sentence": "s82", "yourTurn": true },
+        { "speaker": "Clerk", "sentence": "s83" },
+        { "speaker": "You", "sentence": "s84", "yourTurn": true }
+      ]
+    },
+    {
+      "id": "d-weekend",
+      "title": { "en": "How was your weekend?", "es": "¿Qué tal el fin de semana?" },
+      "scene": { "en": "It is Monday morning. You chat with Tanaka.", "es": "Es lunes por la mañana. Charlas con Tanaka." },
+      "lines": [
+        { "speaker": "Tanaka", "sentence": "s86" },
+        { "speaker": "You", "sentence": "s94", "yourTurn": true },
+        { "speaker": "Tanaka", "sentence": "s95" },
+        { "speaker": "You", "sentence": "s96", "yourTurn": true },
+        { "speaker": "Tanaka", "sentence": "s54" }
+      ]
+    },
+    {
+      "id": "d-class",
+      "title": { "en": "In class", "es": "En clase" },
+      "scene": { "en": "The teacher is talking a little too fast.", "es": "El profesor habla demasiado rápido." },
+      "lines": [
+        { "speaker": "You", "sentence": "s106", "yourTurn": true },
+        { "speaker": "Teacher", "sentence": "s107" },
+        { "speaker": "You", "sentence": "s108", "yourTurn": true },
+        { "speaker": "Teacher", "sentence": "s109" },
+        { "speaker": "You", "sentence": "s110", "yourTurn": true }
+      ]
+    },
+    {
+      "id": "d-plans",
+      "title": { "en": "Summer plans", "es": "Planes de verano" },
+      "scene": { "en": "A friend asks about your dream trip.", "es": "Un amigo te pregunta por el viaje de tus sueños." },
+      "lines": [
+        { "speaker": "Friend", "sentence": "s120" },
+        { "speaker": "You", "sentence": "s111", "yourTurn": true },
+        { "speaker": "Friend", "sentence": "s121" },
+        { "speaker": "You", "sentence": "s122", "yourTurn": true },
+        { "speaker": "Friend", "sentence": "s123" }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "u1", "day": 1, "level": "N5", "title": "Hiragana", "subtitle": "The sounds of Japanese", "free": true,
+      "lessons": [
+        { "id": "u1-a", "type": "alphabet", "title": "あ い う え お", "minutes": 4, "script": "hiragana", "rows": ["a"] },
+        { "id": "u1-ka", "type": "alphabet", "title": "か き く け こ", "minutes": 4, "script": "hiragana", "rows": ["ka"] },
+        { "id": "u1-sa", "type": "alphabet", "title": "さ し す せ そ", "minutes": 4, "script": "hiragana", "rows": ["sa"] },
+        { "id": "u1-ta", "type": "alphabet", "title": "た ち つ て と", "minutes": 4, "script": "hiragana", "rows": ["ta"] },
+        { "id": "u1-na", "type": "alphabet", "title": "な に ぬ ね の", "minutes": 4, "script": "hiragana", "rows": ["na"] },
+        { "id": "u1-r1", "type": "review", "title": "Checkpoint 1", "minutes": 5, "from": ["u1-a", "u1-ka", "u1-sa", "u1-ta", "u1-na"] },
+        { "id": "u1-ha", "type": "alphabet", "title": "は ひ ふ へ ほ", "minutes": 4, "script": "hiragana", "rows": ["ha"] },
+        { "id": "u1-ma", "type": "alphabet", "title": "ま み む め も", "minutes": 4, "script": "hiragana", "rows": ["ma"] },
+        { "id": "u1-ya", "type": "alphabet", "title": "や ゆ よ ・ ら〜", "minutes": 6, "script": "hiragana", "rows": ["ya", "ra"] },
+        { "id": "u1-wa", "type": "alphabet", "title": "わ を ん", "minutes": 3, "script": "hiragana", "rows": ["wa", "n"] },
+        { "id": "u1-ga", "type": "alphabet", "title": "が・ざ", "minutes": 6, "script": "hiragana", "rows": ["ga", "za"] },
+        { "id": "u1-da", "type": "alphabet", "title": "だ・ば・ぱ", "minutes": 6, "script": "hiragana", "rows": ["da", "ba", "pa"] },
+        { "id": "u1-kya", "type": "alphabet", "title": "きゃ・しゃ・ちゃ", "minutes": 6, "script": "hiragana", "rows": ["kya", "sha", "cha", "nya"] },
+        { "id": "u1-hya", "type": "alphabet", "title": "ひゃ・みゃ・りゃ", "minutes": 5, "script": "hiragana", "rows": ["hya", "mya", "rya"] },
+        { "id": "u1-gya", "type": "alphabet", "title": "ぎゃ・じゃ・びゃ", "minutes": 6, "script": "hiragana", "rows": ["gya", "ja", "bya", "pya"] },
+        { "id": "u1-r2", "type": "review", "title": "Hiragana checkpoint", "minutes": 6, "from": ["u1-ha", "u1-ma", "u1-ya", "u1-wa", "u1-ga", "u1-da", "u1-kya"] }
+      ]
+    },
+    {
+      "id": "u2", "day": 2, "level": "N5", "title": "〜は〜です", "subtitle": "Say who and what things are", "free": true,
+      "lessons": [
+        { "id": "u2-v1", "type": "vocab", "title": "People", "minutes": 4, "vocab": ["v-watashi", "v-gakusei", "v-sensei", "v-kaishain", "v-nihonjin", "v-tomodachi"] },
+        {
+          "id": "u2-g1", "type": "grammar", "title": "〜は〜です", "minutes": 5, "grammar": "g-wa-desu",
+          "exercises": [
+            { "type": "fill", "before": "私", "after": "学生です。", "options": ["は", "を", "の", "に"], "answer": 0, "translation": "I am a student.", "tip": "は marks the topic, 私.", "ref": "g-wa-desu" },
+            { "type": "mcq", "prompt": "How is は pronounced here?", "target": "私は学生です。", "options": [{ "text": "wa" }, { "text": "ha" }, { "text": "ba" }], "answer": 0, "tip": "As a particle, は is always \"wa\".", "ref": "g-wa-desu" },
+            { "type": "fill", "before": "田中さんは先生", "after": "。", "options": ["です", "は", "か", "私"], "answer": 0, "translation": "Mr. Tanaka is a teacher.", "tip": "です closes a polite sentence.", "ref": "g-wa-desu" }
+          ]
+        },
+        {
+          "id": "u2-g2", "type": "grammar", "title": "Questions with か", "minutes": 5, "grammar": "g-ka",
+          "exercises": [
+            { "type": "fill", "before": "あなたは学生です", "after": "。", "options": ["か", "は", "の", "さん"], "answer": 0, "translation": "Are you a student?", "tip": "か at the end makes a question.", "ref": "g-ka" },
+            { "type": "mcq", "prompt": "Choose the best answer", "target": "あなたは学生ですか。", "options": [{ "text": "はい、学生です。", "speak": "はい、学生です。" }, { "text": "これは本です。", "speak": "これは本です。" }, { "text": "何ですか。", "speak": "何ですか。" }], "answer": 0, "tip": "Answer a yes/no question with はい or いいえ.", "ref": "g-ka" }
+          ]
+        },
+        { "id": "u2-v2", "type": "vocab", "title": "Everyday things", "minutes": 5, "vocab": ["v-kore", "v-nan", "v-hon", "v-neko", "v-inu", "v-mizu", "v-ocha"] },
+        {
+          "id": "u2-g3", "type": "grammar", "title": "Saying \"not\"", "minutes": 4, "grammar": "g-janai",
+          "exercises": [
+            { "type": "fill", "before": "私は先生", "after": "。", "options": ["じゃないです", "ですか", "の", "さん"], "answer": 0, "translation": "I am not a teacher.", "tip": "じゃないです is the opposite of です.", "ref": "g-janai" }
+          ]
+        },
+        {
+          "id": "u2-g4", "type": "grammar", "title": "Mine and yours: の", "minutes": 4, "grammar": "g-no",
+          "exercises": [
+            { "type": "fill", "before": "これは私", "after": "本です。", "options": ["の", "は", "か", "を"], "answer": 0, "translation": "This is my book.", "tip": "の links the owner to the thing.", "ref": "g-no" },
+            { "type": "mcq", "prompt": "What does this mean?", "target": "先生の猫", "options": [{ "text": "the teacher's cat" }, { "text": "the cat's teacher" }, { "text": "a teacher and a cat" }], "answer": 0, "say": "先生の猫", "tip": "The owner comes first.", "ref": "g-no" }
+          ]
+        },
+        { "id": "u2-k1", "type": "kanji", "title": "日 本 人", "minutes": 4, "kanji": ["kanji-日", "kanji-本", "kanji-人"] },
+        { "id": "u2-c1", "type": "conversation", "title": "First meeting", "minutes": 5, "dialogue": "d-meet" },
+        { "id": "u2-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u2-v1", "u2-g1", "u2-g2", "u2-v2", "u2-g3", "u2-g4"] }
+      ]
+    },
+    {
+      "id": "u3", "day": 3, "level": "N5", "title": "Greetings", "subtitle": "Morning, noon and night", "free": true,
+      "lessons": [
+        { "id": "u3-v1", "type": "vocab", "title": "Hello and goodbye", "minutes": 4, "vocab": ["v-ohayou", "v-konnichiwa", "v-konbanwa", "v-oyasumi", "v-sayounara"] },
+        { "id": "u3-v2", "type": "vocab", "title": "Thanks and sorry", "minutes": 4, "vocab": ["v-arigatou", "v-sumimasen", "v-hajimemashite", "v-yoroshiku", "v-genki"] },
+        {
+          "id": "u3-p1", "type": "politeness", "title": "Polite or casual?", "minutes": 4, "grammar": "g-polite",
+          "exercises": [
+            { "type": "mcq", "prompt": "You greet your teacher in the morning. What do you say?", "options": [{ "text": "おはようございます", "speak": "おはようございます" }, { "text": "おはよう", "speak": "おはよう" }, { "text": "おやすみ", "speak": "おやすみ" }], "answer": 0, "tip": "Teachers get the longer, polite form.", "ref": "g-polite" },
+            { "type": "mcq", "prompt": "A close friend hands you a tea. What do you say?", "options": [{ "text": "ありがとう", "speak": "ありがとう" }, { "text": "すみませんか", "speak": "すみませんか" }, { "text": "はじめまして", "speak": "はじめまして" }], "answer": 0, "tip": "The short form is fine with friends.", "ref": "g-polite" },
+            { "type": "mcq", "prompt": "Your name is Maria. How do you introduce yourself?", "options": [{ "text": "マリアです。", "speak": "マリアです。" }, { "text": "マリアさんです。", "speak": "マリアさんです。" }], "answer": 0, "tip": "Never add さん to your own name.", "ref": "g-polite" }
+          ]
+        },
+        { "id": "u3-c1", "type": "conversation", "title": "At the café", "minutes": 4, "dialogue": "d-cafe" },
+        { "id": "u3-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u3-v1", "u3-v2", "u3-p1", "u2-g1"] }
+      ]
+    },
+    {
+      "id": "u4", "day": 4, "level": "N5", "title": "Katakana", "subtitle": "Words from around the world", "free": false,
+      "lessons": [
+        { "id": "u4-a", "type": "alphabet", "title": "ア行 ・ カ行", "minutes": 6, "script": "katakana", "rows": ["a", "ka"] },
+        { "id": "u4-sa", "type": "alphabet", "title": "サ行 ・ タ行", "minutes": 6, "script": "katakana", "rows": ["sa", "ta"] },
+        { "id": "u4-na", "type": "alphabet", "title": "ナ行 ・ ハ行", "minutes": 6, "script": "katakana", "rows": ["na", "ha"] },
+        { "id": "u4-ma", "type": "alphabet", "title": "マ行 ・ ヤ行", "minutes": 5, "script": "katakana", "rows": ["ma", "ya"] },
+        { "id": "u4-ra", "type": "alphabet", "title": "ラ行 ・ ワ行", "minutes": 5, "script": "katakana", "rows": ["ra", "wa", "n"] },
+        { "id": "u4-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u4-a", "u4-sa", "u4-na", "u4-ma", "u4-ra"] }
+      ]
+    },
+    {
+      "id": "u5", "day": 5, "level": "N5", "title": "First kanji", "subtitle": "Numbers, people and places", "free": false,
+      "lessons": [
+        { "id": "u5-k1", "type": "kanji", "title": "一 二 三", "minutes": 4, "kanji": ["kanji-一", "kanji-二", "kanji-三"] },
+        { "id": "u5-k2", "type": "kanji", "title": "学 生 先 水", "minutes": 5, "kanji": ["kanji-学", "kanji-生", "kanji-先", "kanji-水"] },
+        { "id": "u5-v1", "type": "vocab", "title": "Around town", "minutes": 4, "vocab": ["v-nihon", "v-eki", "v-gakkou", "v-koohii", "v-namae", "v-hito", "v-anata"] },
+        { "id": "u5-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u5-k1", "u5-k2", "u5-v1"] }
+      ]
+    },
+    {
+      "id": "u6", "day": 6, "level": "N5", "title": "Numbers and time", "subtitle": "Count to ten and read the clock", "free": false,
+      "lessons": [
+        { "id": "u6-v1", "type": "vocab", "title": "One to five", "minutes": 4, "vocab": ["v-ichi", "v-ni", "v-san", "v-yon", "v-go"] },
+        { "id": "u6-v2", "type": "vocab", "title": "Six to ten", "minutes": 4, "vocab": ["v-roku", "v-nana", "v-hachi", "v-kyuu", "v-juu"] },
+        {
+          "id": "u6-g1", "type": "grammar", "title": "What time is it?", "minutes": 4, "grammar": "g-ji",
+          "exercises": [
+            { "type": "fill", "before": "今", "after": "ですか。", "options": ["何時", "何", "時", "半"], "answer": 0, "translation": "What time is it now?", "ref": "g-ji" },
+            { "type": "fill", "before": "七", "after": "です。", "options": ["時", "半", "今", "日"], "answer": 0, "translation": "It's seven o'clock.", "ref": "g-ji" },
+            { "type": "fill", "before": "九時", "after": "です。", "options": ["半", "時", "今", "も"], "answer": 0, "translation": "It's half past nine.", "ref": "g-ji" }
+          ]
+        },
+        { "id": "u6-v3", "type": "vocab", "title": "Today and tomorrow", "minutes": 5, "vocab": ["v-ima", "v-kyou", "v-ashita", "v-asa", "v-yoru", "v-getsuyoubi", "v-nichiyoubi"] },
+        {
+          "id": "u6-g2", "type": "grammar", "title": "Me too: も", "minutes": 4, "grammar": "g-mo",
+          "exercises": [
+            { "type": "fill", "before": "田中さん", "after": "学生です。", "options": ["も", "を", "か", "に"], "answer": 0, "translation": "Tanaka is a student too.", "ref": "g-mo" },
+            { "type": "fill", "before": "私", "after": "コーヒーをお願いします。", "options": ["も", "の", "は", "です"], "answer": 0, "translation": "A coffee for me too, please.", "ref": "g-mo" }
+          ]
+        },
+        { "id": "u6-k1", "type": "kanji", "title": "四 五 六", "minutes": 4, "kanji": ["kanji-四", "kanji-五", "kanji-六"] },
+        { "id": "u6-k2", "type": "kanji", "title": "七 八 九 十", "minutes": 4, "kanji": ["kanji-七", "kanji-八", "kanji-九", "kanji-十"] },
+        { "id": "u6-c1", "type": "conversation", "title": "What time is it?", "minutes": 4, "dialogue": "d-time" },
+        { "id": "u6-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u6-v1", "u6-v2", "u6-g1", "u6-v3", "u6-g2", "u6-k1", "u6-k2"] }
+      ]
+    },
+    {
+      "id": "u7", "day": 7, "level": "N5", "title": "Every day", "subtitle": "Say what you do", "free": false,
+      "lessons": [
+        { "id": "u7-v1", "type": "vocab", "title": "Eat, drink, watch", "minutes": 4, "vocab": ["v-tabemasu", "v-nomimasu", "v-mimasu", "v-yomimasu"] },
+        { "id": "u7-v2", "type": "vocab", "title": "Food and fun", "minutes": 5, "vocab": ["v-gohan", "v-pan", "v-sakana", "v-niku", "v-eiga", "v-ongaku"] },
+        {
+          "id": "u7-g1", "type": "grammar", "title": "Doing things: を", "minutes": 5, "grammar": "g-wo",
+          "exercises": [
+            { "type": "fill", "before": "パン", "after": "食べます。", "options": ["を", "に", "は", "か"], "answer": 0, "translation": "I eat bread.", "ref": "g-wo" },
+            { "type": "fill", "before": "私は映画を", "after": "。", "options": ["見ます", "飲みます", "食べます", "です"], "answer": 0, "translation": "I watch movies.", "ref": "g-wo" },
+            { "type": "fill", "before": "音楽を", "after": "。", "options": ["聞きます", "食べます", "読みます", "です"], "answer": 0, "translation": "I listen to music.", "ref": "g-wo" }
+          ]
+        },
+        { "id": "u7-v3", "type": "vocab", "title": "More actions", "minutes": 4, "vocab": ["v-kikimasu", "v-kakimasu", "v-kaimasu", "v-shimasu"] },
+        {
+          "id": "u7-g2", "type": "grammar", "title": "Saying \"don't\"", "minutes": 4, "grammar": "g-masen",
+          "exercises": [
+            { "type": "fill", "before": "肉を", "after": "。", "options": ["食べません", "食べます", "じゃないです", "ですか"], "answer": 0, "translation": "I don't eat meat.", "ref": "g-masen" },
+            { "type": "fill", "before": "いいえ、", "after": "。", "options": ["飲みません", "飲みます", "じゃないです", "飲みますか"], "answer": 0, "translation": "No, I don't drink it.", "ref": "g-masen" }
+          ]
+        },
+        {
+          "id": "u7-g3", "type": "grammar", "title": "Let's …", "minutes": 4, "grammar": "g-mashou",
+          "exercises": [
+            { "type": "fill", "before": "映画を", "after": "。", "options": ["見ましょう", "見ません", "見ますか", "です"], "answer": 0, "translation": "Let's watch a movie.", "ref": "g-mashou" },
+            { "type": "fill", "before": "お茶を", "after": "。", "options": ["飲みましょう", "飲みません", "食べましょう", "ですか"], "answer": 0, "translation": "Let's drink some tea.", "ref": "g-mashou" }
+          ]
+        },
+        { "id": "u7-k1", "type": "kanji", "title": "食 見 書", "minutes": 4, "kanji": ["kanji-食", "kanji-見", "kanji-書"] },
+        { "id": "u7-c1", "type": "conversation", "title": "Lunch with Tanaka", "minutes": 4, "dialogue": "d-lunch" },
+        { "id": "u7-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u7-v1", "u7-v2", "u7-g1", "u7-v3", "u7-g2", "u7-g3", "u7-k1"] }
+      ]
+    },
+    {
+      "id": "u8", "day": 8, "level": "N5", "title": "Out and about", "subtitle": "Get where you are going", "free": false,
+      "lessons": [
+        { "id": "u8-v1", "type": "vocab", "title": "Coming and going", "minutes": 4, "vocab": ["v-ikimasu", "v-kimasu", "v-kaerimasu", "v-aimasu"] },
+        { "id": "u8-v2", "type": "vocab", "title": "Places", "minutes": 5, "vocab": ["v-ie", "v-kaisha", "v-mise", "v-byouin", "v-kouen", "v-toukyou"] },
+        {
+          "id": "u8-g1", "type": "grammar", "title": "Going to: に", "minutes": 4, "grammar": "g-ni",
+          "exercises": [
+            { "type": "fill", "before": "学校", "after": "行きます。", "options": ["に", "で", "を", "が"], "answer": 0, "translation": "I go to school.", "ref": "g-ni" },
+            { "type": "fill", "before": "六時", "after": "帰ります。", "options": ["に", "を", "が", "は"], "answer": 0, "translation": "I go home at six.", "ref": "g-ni" },
+            { "type": "fill", "before": "明日、東京に", "after": "。", "options": ["行きます", "います", "あります", "です"], "answer": 0, "translation": "Tomorrow I'm going to Tokyo.", "ref": "g-ni" }
+          ]
+        },
+        { "id": "u8-v3", "type": "vocab", "title": "Getting there", "minutes": 4, "vocab": ["v-densha", "v-basu", "v-kuruma"] },
+        {
+          "id": "u8-g2", "type": "grammar", "title": "At and by: で", "minutes": 4, "grammar": "g-de",
+          "exercises": [
+            { "type": "fill", "before": "電車", "after": "行きます。", "options": ["で", "に", "を", "が"], "answer": 0, "translation": "I go by train.", "ref": "g-de" },
+            { "type": "fill", "before": "公園", "after": "本を読みます。", "options": ["で", "に", "を", "か"], "answer": 0, "translation": "I read books in the park.", "ref": "g-de" }
+          ]
+        },
+        {
+          "id": "u8-g3", "type": "grammar", "title": "There is …", "minutes": 4, "grammar": "g-arimasu",
+          "exercises": [
+            { "type": "fill", "before": "ここに本が", "after": "。", "options": ["あります", "います", "行きます", "です"], "answer": 0, "translation": "There is a book here.", "ref": "g-arimasu" },
+            { "type": "fill", "before": "公園に犬が", "after": "。", "options": ["います", "あります", "食べます", "です"], "answer": 0, "translation": "There is a dog in the park.", "ref": "g-arimasu" },
+            { "type": "fill", "before": "近く", "after": "店がありますか。", "options": ["に", "で", "を", "の"], "answer": 0, "translation": "Is there a shop nearby?", "ref": "g-arimasu" }
+          ]
+        },
+        { "id": "u8-v4", "type": "vocab", "title": "Here and there", "minutes": 4, "vocab": ["v-arimasu", "v-imasu"] },
+        { "id": "u8-k1", "type": "kanji", "title": "行 来 車", "minutes": 4, "kanji": ["kanji-行", "kanji-来", "kanji-車"] },
+        { "id": "u8-c1", "type": "conversation", "title": "Finding the hospital", "minutes": 4, "dialogue": "d-way" },
+        { "id": "u8-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u8-v1", "u8-v2", "u8-g1", "u8-v3", "u8-g2", "u8-g3", "u8-v4", "u8-k1"] }
+      ]
+    },
+    {
+      "id": "u9", "day": 9, "level": "N5", "title": "What is it like?", "subtitle": "Describe things and say what you like", "free": false,
+      "lessons": [
+        { "id": "u9-v1", "type": "vocab", "title": "Big and small", "minutes": 5, "vocab": ["v-ookii", "v-chiisai", "v-atarashii", "v-furui", "v-takai", "v-yasui"] },
+        {
+          "id": "u9-g1", "type": "grammar", "title": "い-adjectives", "minutes": 4, "grammar": "g-iadj",
+          "exercises": [
+            { "type": "fill", "before": "大きい", "after": "です。", "options": ["犬", "な", "の", "は"], "answer": 0, "translation": "It's a big dog.", "ref": "g-iadj" },
+            { "type": "fill", "before": "この店は", "after": "です。", "options": ["安い", "安いな", "安く", "安いの"], "answer": 0, "translation": "This shop is cheap.", "ref": "g-iadj" }
+          ]
+        },
+        { "id": "u9-v2", "type": "vocab", "title": "Good, hot and quiet", "minutes": 5, "vocab": ["v-ii", "v-oishii", "v-tanoshii", "v-atsui", "v-samui", "v-kirei", "v-shizuka"] },
+        {
+          "id": "u9-g2", "type": "grammar", "title": "な-adjectives", "minutes": 4, "grammar": "g-naadj",
+          "exercises": [
+            { "type": "fill", "before": "静か", "after": "公園です。", "options": ["な", "い", "の", "は"], "answer": 0, "translation": "It's a quiet park.", "ref": "g-naadj" },
+            { "type": "fill", "before": "東京は", "after": "です。", "options": ["きれい", "きれいな", "きれいの", "きれいに"], "answer": 0, "translation": "Tokyo is pretty.", "ref": "g-naadj" }
+          ]
+        },
+        {
+          "id": "u9-g3", "type": "grammar", "title": "Likes and dislikes", "minutes": 4, "grammar": "g-suki",
+          "exercises": [
+            { "type": "fill", "before": "音楽", "after": "好きです。", "options": ["が", "を", "に", "で"], "answer": 0, "translation": "I like music.", "ref": "g-suki" },
+            { "type": "fill", "before": "肉は好き", "after": "。", "options": ["じゃないです", "くないです", "ません", "ないます"], "answer": 0, "translation": "I don't like meat.", "ref": "g-suki" }
+          ]
+        },
+        {
+          "id": "u9-g4", "type": "grammar", "title": "Not big, not hot", "minutes": 4, "grammar": "g-kunai",
+          "exercises": [
+            { "type": "fill", "before": "この犬は", "after": "です。", "options": ["大きくない", "大きいない", "大きいじゃない", "大きくありますか"], "answer": 0, "translation": "This dog isn't big.", "ref": "g-kunai" },
+            { "type": "fill", "before": "今日は", "after": "です。", "options": ["暑くない", "暑いない", "暑ない", "暑いくない"], "answer": 0, "translation": "It's not hot today.", "ref": "g-kunai" }
+          ]
+        },
+        { "id": "u9-v3", "type": "vocab", "title": "At the shop", "minutes": 4, "vocab": ["v-kaban", "v-ikura", "v-suki"] },
+        { "id": "u9-k1", "type": "kanji", "title": "大 小 高", "minutes": 4, "kanji": ["kanji-大", "kanji-小", "kanji-高"] },
+        { "id": "u9-c1", "type": "conversation", "title": "Buying a bag", "minutes": 4, "dialogue": "d-shop" },
+        { "id": "u9-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u9-v1", "u9-g1", "u9-v2", "u9-g2", "u9-g3", "u9-g4", "u9-v3", "u9-k1"] }
+      ]
+    },
+    {
+      "id": "u10", "day": 10, "level": "N5", "title": "Yesterday", "subtitle": "Talk about the past", "free": false,
+      "lessons": [
+        { "id": "u10-v1", "type": "vocab", "title": "When?", "minutes": 4, "vocab": ["v-kinou", "v-senshuu", "v-shuumatsu"] },
+        { "id": "u10-v2", "type": "vocab", "title": "Days off", "minutes": 4, "vocab": ["v-kaimono", "v-ryokou", "v-umi", "v-yama", "v-shashin"] },
+        {
+          "id": "u10-g1", "type": "grammar", "title": "Past: ました", "minutes": 4, "grammar": "g-mashita",
+          "exercises": [
+            { "type": "fill", "before": "昨日、映画を", "after": "。", "options": ["見ました", "見ます", "見ましょう", "見ません"], "answer": 0, "translation": "I watched a movie yesterday.", "ref": "g-mashita" },
+            { "type": "fill", "before": "友達に", "after": "。", "options": ["会いました", "会います", "会いましょう", "会いません"], "answer": 0, "translation": "I met a friend.", "ref": "g-mashita" }
+          ]
+        },
+        {
+          "id": "u10-g2", "type": "grammar", "title": "Saying \"didn't\"", "minutes": 4, "grammar": "g-masendeshita",
+          "exercises": [
+            { "type": "fill", "before": "何も", "after": "。", "options": ["食べませんでした", "食べました", "食べます", "食べましょう"], "answer": 0, "translation": "I didn't eat anything.", "ref": "g-masendeshita" },
+            { "type": "fill", "before": "先週は海に", "after": "。", "options": ["行きませんでした", "行きました", "行きます", "行きましょう"], "answer": 0, "translation": "I didn't go to the sea last week.", "ref": "g-masendeshita" }
+          ]
+        },
+        {
+          "id": "u10-g3", "type": "grammar", "title": "How was it?", "minutes": 4, "grammar": "g-katta",
+          "exercises": [
+            { "type": "fill", "before": "旅行は", "after": "です。", "options": ["楽しかった", "楽しいでした", "楽しい", "楽しくない"], "answer": 0, "translation": "The trip was fun.", "ref": "g-katta" },
+            { "type": "fill", "before": "海はきれい", "after": "。", "options": ["でした", "かったです", "です", "くないです"], "answer": 0, "translation": "The sea was beautiful.", "ref": "g-katta" }
+          ]
+        },
+        { "id": "u10-k1", "type": "kanji", "title": "山 川 雨", "minutes": 4, "kanji": ["kanji-山", "kanji-川", "kanji-雨"] },
+        { "id": "u10-c1", "type": "conversation", "title": "How was your weekend?", "minutes": 4, "dialogue": "d-weekend" },
+        { "id": "u10-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u10-v1", "u10-v2", "u10-g1", "u10-g2", "u10-g3", "u10-k1"] }
+      ]
+    },
+    {
+      "id": "u11", "day": 11, "level": "N5", "title": "Asking nicely", "subtitle": "Make requests and ask permission", "free": false,
+      "lessons": [
+        { "id": "u11-v1", "type": "vocab", "title": "Helpful verbs", "minutes": 5, "vocab": ["v-machimasu", "v-hanashimasu", "v-suwarimasu", "v-tetsudaimasu", "v-oshiemasu", "v-wakarimasu"] },
+        { "id": "u11-v2", "type": "vocab", "title": "Slow down, please", "minutes": 4, "vocab": ["v-yukkuri", "v-mouichido"] },
+        {
+          "id": "u11-g1", "type": "grammar", "title": "Please do …", "minutes": 4, "grammar": "g-te",
+          "exercises": [
+            { "type": "fill", "before": "ちょっと", "after": "ください。", "options": ["待って", "待ちます", "待つ", "待ち"], "answer": 0, "translation": "Wait a moment, please.", "ref": "g-te" },
+            { "type": "fill", "before": "ゆっくり", "after": "ください。", "options": ["話して", "話します", "話す", "話し"], "answer": 0, "translation": "Please speak slowly.", "ref": "g-te" }
+          ]
+        },
+        {
+          "id": "u11-g2", "type": "grammar", "title": "Right now", "minutes": 4, "grammar": "g-teimasu",
+          "exercises": [
+            { "type": "fill", "before": "雨が", "after": "。", "options": ["降っています", "降りました", "降ります", "降りません"], "answer": 0, "translation": "It's raining.", "ref": "g-teimasu" },
+            { "type": "fill", "before": "今、本を", "after": "。", "options": ["読んでいます", "読みました", "読みません", "読みましょう"], "answer": 0, "translation": "I'm reading a book now.", "ref": "g-teimasu" }
+          ]
+        },
+        {
+          "id": "u11-g3", "type": "politeness", "title": "May I …?", "minutes": 4, "grammar": "g-temoii",
+          "exercises": [
+            { "type": "fill", "before": "ここに", "after": "もいいですか。", "options": ["座って", "座ります", "座る", "座り"], "answer": 0, "translation": "May I sit here?", "ref": "g-temoii" },
+            { "type": "fill", "before": "写真を撮って", "after": "ですか。", "options": ["もいい", "がいい", "はない", "をいい"], "answer": 0, "translation": "May I take a photo?", "ref": "g-temoii" }
+          ]
+        },
+        { "id": "u11-k1", "type": "kanji", "title": "話 聞 名", "minutes": 4, "kanji": ["kanji-話", "kanji-聞", "kanji-名"] },
+        { "id": "u11-c1", "type": "conversation", "title": "In class", "minutes": 4, "dialogue": "d-class" },
+        { "id": "u11-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u11-v1", "u11-v2", "u11-g1", "u11-g2", "u11-g3", "u11-k1"] }
+      ]
+    },
+    {
+      "id": "u12", "day": 12, "level": "N5", "title": "Family and dreams", "subtitle": "Say what you want, and why", "free": false,
+      "lessons": [
+        { "id": "u12-v1", "type": "vocab", "title": "My family", "minutes": 6, "vocab": ["v-kazoku", "v-haha", "v-chichi", "v-ani", "v-ane", "v-otouto", "v-imouto", "v-kodomo"] },
+        {
+          "id": "u12-g1", "type": "politeness", "title": "My family, your family", "minutes": 4, "grammar": "g-family",
+          "exercises": [
+            { "type": "fill", "before": "", "after": "は先生です。", "options": ["母", "お母さん", "父", "お父さん"], "answer": 0, "translation": "My mother is a teacher.", "ref": "g-family" },
+            { "type": "fill", "before": "", "after": "はお元気ですか。", "options": ["お母さん", "母", "父", "私"], "answer": 0, "translation": "How is your mother?", "ref": "g-family" }
+          ]
+        },
+        { "id": "u12-v2", "type": "vocab", "title": "Work and study", "minutes": 4, "vocab": ["v-shigoto", "v-benkyou", "v-nihongo", "v-eigo", "v-natsuyasumi"] },
+        {
+          "id": "u12-g2", "type": "grammar", "title": "Want to …", "minutes": 4, "grammar": "g-tai",
+          "exercises": [
+            { "type": "fill", "before": "日本に", "after": "です。", "options": ["行きたい", "行きます", "行って", "行く"], "answer": 0, "translation": "I want to go to Japan.", "ref": "g-tai" },
+            { "type": "fill", "before": "何を", "after": "ですか。", "options": ["食べたい", "食べます", "食べて", "食べました"], "answer": 0, "translation": "What do you want to eat?", "ref": "g-tai" }
+          ]
+        },
+        {
+          "id": "u12-g3", "type": "grammar", "title": "Because: から", "minutes": 4, "grammar": "g-kara",
+          "exercises": [
+            { "type": "fill", "before": "寒いです", "after": "、家にいます。", "options": ["から", "が", "も", "に"], "answer": 0, "translation": "It's cold, so I'm staying home.", "ref": "g-kara" },
+            { "type": "fill", "before": "日本が好きです", "after": "、日本語を勉強します。", "options": ["から", "か", "は", "を"], "answer": 0, "translation": "I study Japanese because I like Japan.", "ref": "g-kara" }
+          ]
+        },
+        { "id": "u12-k1", "type": "kanji", "title": "父 母 子", "minutes": 4, "kanji": ["kanji-父", "kanji-母", "kanji-子"] },
+        { "id": "u12-c1", "type": "conversation", "title": "Summer plans", "minutes": 4, "dialogue": "d-plans" },
+        { "id": "u12-r", "type": "review", "title": "Checkpoint", "minutes": 6, "from": ["u12-v1", "u12-g1", "u12-v2", "u12-g2", "u12-g3", "u12-k1"] }
+      ]
+    }
+  ]
+}

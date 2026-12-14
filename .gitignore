@@ -39,3 +39,17 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+.cache/
+
+# secrets and local proxy data
+.env
+proxy/.env
+proxy/data/
+
+# Website build output (rebuild with: node website/build.mjs)
+website/dist/
+
+# Claude Code plugin state (local only)
+.claude/autoharness/
+website/.claude/

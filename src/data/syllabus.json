@@ -1,0 +1,39 @@
+{
+  "1": [],
+  "2": [
+    {"icon": "🌅", "title": "Daily life", "subtitle": "How your days go", "topics": ["Morning routine", "Weather and seasons", "Hobbies"]},
+    {"icon": "🛒", "title": "Food and clothes", "subtitle": "Buy, cook and choose", "topics": ["At the market", "Cooking at home", "Clothes and sizes"]},
+    {"icon": "🚆", "title": "Getting around", "subtitle": "Trips, rooms and tickets", "topics": ["Public transport", "Booking a room", "Asking for help"]},
+    {"icon": "👥", "title": "People", "subtitle": "Describe who and where", "topics": ["Describing people", "My home town", "Feelings"]},
+    {"icon": "🕰️", "title": "Then and now", "subtitle": "Talk about past and future", "topics": ["What I did yesterday", "Childhood memories", "Plans for next year"]},
+    {"icon": "🏥", "title": "Health and services", "subtitle": "Get things sorted", "topics": ["At the doctor", "At the bank", "On the phone"]},
+    {"icon": "🧱", "title": "Grammar toolkit", "subtitle": "The patterns behind it all", "topics": ["Comparing things", "Words for him, her and it", "Mine, yours and theirs"]}
+  ],
+  "3": [
+    {"icon": "💼", "title": "Work and study", "subtitle": "Offices and classrooms", "topics": ["Job interviews", "School days", "Working in a team"]},
+    {"icon": "💭", "title": "Opinions", "subtitle": "Say what you think", "topics": ["Agreeing and disagreeing", "Giving reasons", "Making suggestions"]},
+    {"icon": "🧳", "title": "Travel stories", "subtitle": "Tell what happened", "topics": ["When things go wrong", "Describing places", "Local customs"]},
+    {"icon": "📱", "title": "Media", "subtitle": "Screens and headlines", "topics": ["Films and series", "News headlines", "Life online"]},
+    {"icon": "🤝", "title": "Relationships", "subtitle": "Friends and family life", "topics": ["Making friends", "Solving arguments", "Invitations"]},
+    {"icon": "🌍", "title": "The world around us", "subtitle": "Nature, cities and hopes", "topics": ["The environment", "City and countryside", "Hopes and dreams"]},
+    {"icon": "🧱", "title": "Grammar toolkit", "subtitle": "Link and shape your ideas", "topics": ["Linking ideas", "If clauses", "Things I used to do"]}
+  ],
+  "4": [
+    {"icon": "🏛️", "title": "Society", "subtitle": "How people live together", "topics": ["Education systems", "Equality", "Life in other cultures"]},
+    {"icon": "📈", "title": "Careers", "subtitle": "Business and money", "topics": ["Negotiating", "Giving a presentation", "Money matters"]},
+    {"icon": "💡", "title": "Ideas", "subtitle": "Argue and imagine", "topics": ["Cause and effect", "Weighing both sides", "Hypothetical situations"]},
+    {"icon": "🔬", "title": "Science and technology", "subtitle": "Discoveries and machines", "topics": ["Inventions", "Artificial intelligence", "Medical research"]},
+    {"icon": "🎭", "title": "Culture", "subtitle": "Stories, art and jokes", "topics": ["Books and stories", "Art and music", "Humour"]},
+    {"icon": "🖋️", "title": "Style", "subtitle": "Sound natural", "topics": ["Idioms", "Formal letters", "Reported speech"]},
+    {"icon": "🧱", "title": "Grammar toolkit", "subtitle": "Say it the advanced way", "topics": ["The passive voice", "Wishes and regrets", "Relative clauses"]}
+  ],
+  "5": [
+    {"icon": "🎯", "title": "Precision", "subtitle": "Say exactly what you mean", "topics": ["Shades of meaning", "Irony and understatement", "Proverbs"]},
+    {"icon": "📰", "title": "Public life", "subtitle": "Follow the big debates", "topics": ["Politics", "Law and justice", "The economy"]},
+    {"icon": "🎓", "title": "Academic language", "subtitle": "Read and argue like a scholar", "topics": ["Building an argument", "Summarising research", "Ethical debates"]},
+    {"icon": "🏢", "title": "Leadership", "subtitle": "Guide, calm and convince", "topics": ["Leading a meeting", "Handling a crisis", "Persuasion"]},
+    {"icon": "📚", "title": "Literature", "subtitle": "Read between the lines", "topics": ["Metaphor", "Narrative voice", "Poetry"]},
+    {"icon": "🏆", "title": "Mastery", "subtitle": "Every voice and register", "topics": ["Regional varieties", "Slang and register", "Storytelling"]},
+    {"icon": "🧱", "title": "Grammar toolkit", "subtitle": "Fine control of the language", "topics": ["Emphasis and word order", "Advanced linking words", "Formal and informal speech"]}
+  ]
+}
