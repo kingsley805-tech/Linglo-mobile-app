@@ -32,7 +32,7 @@ jest.mock('expo-audio', () => ({
 }));
 let mockCloud: string | null = null;
 const mockAsked: unknown[][] = [];
-jest.mock('@/services/api', () => ({ serverEnabled: true }));
+jest.mock('@/services/api', () => ({ serverEnabled: true, wakeServer: async () => true }));
 jest.mock('@/services/cloudVoice', () => ({ CLOUD_CHUNK: 400, isCloudVoice: (id: string) => id.includes('Neural2'), cloudClip: async (...a: unknown[]) => { mockAsked.push(a); return mockCloud; } }));
 jest.mock('expo-file-system', () => ({}));
 jest.mock('@/stores/settings', () => ({ useSettings: { getState: () => ({ voiceRate: 1, voiceIds: { ja: 'ja2', es: 'ja2', en: 'en-GB-Neural2-A' }, slowAudio: false }) } }));
@@ -70,6 +70,21 @@ test('with no voice for the language it stays silent and says so', async () => {
   expect(mockSpoken).toEqual([]);
   expect(useAudioState.getState()).toMatchObject({ status: 'idle', error: { key: 'k', reason: 'no-voice', lang: 'ar' } });
 });
+test('with no device voice, Google is asked patiently, even if a device voice was picked once', async () => {
+  mockCloud = 'file:///ar.mp3';
+  await audio.play({ text: 'x', lang: 'ar' });
+  expect(mockAsked.at(-1)).toEqual(['x', 'ar', '', true]);
+  expect(mockClips.at(-1)?.src).toBe('file:///ar.mp3');
+  expect(useAudioState.getState().error).toBeNull();
+  mockVoices = [];
+  await audio.play({ text: 'y', lang: 'es' }); // es has a device voice picked in settings, but the device has none now
+  expect(mockAsked.at(-1)).toEqual(['y', 'es', '', true]);
+});
+test('with a device voice to fall back on, Google is not waited for', async () => {
+  await audio.play({ text: 'x', lang: 'ja' });
+  await audio.play({ text: 'z', lang: 'en' });
+  expect(mockAsked.at(-1)).toEqual(['z', 'en', 'en-GB-Neural2-A', false]);
+});
 test('if the first voice fails the next one in the same language takes over; if all fail it says so', async () => {
   mockFail = ['es2'];
   await audio.play({ text: 'x', lang: 'es' });
@@ -98,7 +113,7 @@ test('online, Google speaks first, in the language being learned, with the accen
   mockCloud = 'https://x/a.mp3';
   await audio.play({ text: 'Hallo', lang: 'de' });
   await audio.play({ text: 'Hello', lang: 'en' }, { slow: true });
-  expect(mockAsked).toEqual([['Hallo', 'de', ''], ['Hello', 'en', 'en-GB-Neural2-A']]);
+  expect(mockAsked).toEqual([['Hallo', 'de', '', true], ['Hello', 'en', 'en-GB-Neural2-A', false]]); // the mock device has no German voice
   expect(mockClips).toEqual([{ src: mockCloud, rate: 1 }, { src: mockCloud, rate: 0.6 }]);
   expect(mockSpoken).toEqual([]);
 });

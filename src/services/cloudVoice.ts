@@ -4,20 +4,22 @@
  */
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
-import { api, ApiError, serverEnabled, serverUrl } from './api';
+import { api, ApiError, serverEnabled, serverUrl, wakeServer } from './api';
 
 export interface CloudVoice { id: string; locale: string; gender: 'female' | 'male' }
 /** Longest text the server accepts is 600 characters; lines are split well before that. */
 export const CLOUD_CHUNK = 400;
 const WAIT_MS = 6000;
+/** When there is no other voice to use: long enough for a sleeping server to wake up and answer. */
+const PATIENT_MS = 30_000;
 /** After a failure, the device's voice is used straight away for this long instead of making the learner wait again. */
 const REST_MS = 60_000;
 
 let restUntil = 0;
 const ready = new Map<string, Promise<string>>();
 
-const within = <T>(p: Promise<T>) => new Promise<T>((resolve, reject) => {
-  const timer = setTimeout(() => reject(new ApiError(0)), WAIT_MS);
+const within = <T>(p: Promise<T>, ms: number) => new Promise<T>((resolve, reject) => {
+  const timer = setTimeout(() => reject(new ApiError(0)), ms);
   p.then(resolve, reject).finally(() => clearTimeout(timer));
 });
 
@@ -49,24 +51,33 @@ async function fetchClip(text: string, lang: string, voice: string): Promise<str
   return file.uri;
 }
 
-/** Address of a clip of `text` spoken in `lang`, or null when Google can't provide one right now. */
-export async function cloudClip(text: string, lang: string, voice = ''): Promise<string | null> {
+/**
+ * Address of a clip of `text` spoken in `lang`, or null when Google can't provide one right now.
+ * `patient`: the device has no voice for this language, so it's worth waiting for a sleeping server to wake up.
+ */
+export async function cloudClip(text: string, lang: string, voice = '', patient = false): Promise<string | null> {
   if (!serverEnabled) return null;
   const key = `${lang}|${voice}|${text}`;
+  const onDisk = () => Platform.OS !== 'web' && new File(Paths.document, 'speech', fileName(key)).exists;
   let clip = ready.get(key);
   if (!clip) {
     // Phones may already have the file, so while resting only they may still look.
-    if (Date.now() < restUntil && (Platform.OS === 'web' || !new File(Paths.document, 'speech', fileName(key)).exists)) return null;
+    if (!patient && Date.now() < restUntil && !onDisk()) return null;
+    if (patient && !onDisk() && !(await wakeServer())) return null;
     clip = fetchClip(text, lang, voice);
     ready.set(key, clip);
     clip.catch(() => ready.delete(key));
   }
   try {
-    return await within(clip);
+    return await within(clip, patient ? PATIENT_MS : WAIT_MS);
   } catch (e) {
     const status = e instanceof ApiError ? e.status : 0;
     // 400 and 404 are about this text only; anything else will probably happen to the next one too.
-    if (status !== 400 && status !== 404) restUntil = Date.now() + REST_MS;
+    if (status !== 400 && status !== 404) {
+      restUntil = Date.now() + REST_MS;
+      // Probably asleep: wake it now, and stop resting as soon as it answers.
+      void wakeServer().then((up) => { if (up) restUntil = 0; });
+    }
     return null;
   }
 }

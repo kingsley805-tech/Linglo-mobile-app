@@ -53,6 +53,7 @@ async function send(method: string, path: string, body?: unknown, token?: string
       method, signal: ctl.signal, body: body === undefined ? undefined : JSON.stringify(body),
       headers: { 'content-type': 'application/json', ...(token && { authorization: `Bearer ${token}` }) },
     });
+    if (res.status < 500) heardAt = Date.now(); // the host's own "waking up" errors are 5xx
     if (!res.ok) throw new ApiError(res.status, (await res.json().catch(() => undefined)) as Record<string, unknown> | undefined);
     return await res.json();
   } catch (e) {
@@ -60,6 +61,32 @@ async function send(method: string, path: string, body?: unknown, token?: string
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** A free host puts the server to sleep when nobody uses it, and waking it can take a minute or two. */
+const WAKE_MS = 150_000;
+/** Within this long of a reply the server is surely still awake: no need to ask again. */
+const AWAKE_FOR_MS = 5 * 60_000;
+let wakeUp: Promise<boolean> | null = null;
+let heardAt = 0;
+/** Starts the server waking up, if it was asleep, and resolves true once it answers. Cheap to call often. */
+export function wakeServer(): Promise<boolean> {
+  if (!BASE) return Promise.resolve(false);
+  if (Date.now() - heardAt < AWAKE_FOR_MS) return Promise.resolve(true);
+  return (wakeUp ??= (async () => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), WAKE_MS);
+    try {
+      const res = await fetch(`${BASE}/privacy`, { method: 'HEAD', signal: ctl.signal });
+      if (res.ok) heardAt = Date.now();
+      return res.ok;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+      wakeUp = null;
+    }
+  })());
 }
 
 /** For the sign-in endpoints, which come before there is a session. */

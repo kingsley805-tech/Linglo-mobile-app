@@ -4,14 +4,14 @@
  */
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { Directory, File, Paths } from 'expo-file-system';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { create } from 'zustand';
 import { getCourse, getScripts, kanjiItems, languageById } from '@/data';
 import { speechChunks, voicesFor } from '@/lib/voices';
 import { plain } from '@/lib/tokenizer';
 import { useSettings } from '@/stores/settings';
 import { CLOUD_CHUNK, cloudClip, isCloudVoice } from './cloudVoice';
-import { serverEnabled } from './api';
+import { serverEnabled, wakeServer } from './api';
 import { tts } from './tts';
 
 /** Clips shipped inside the app: { 'ja/kana/hiragana_a.mp3': require('@assets/audio/ja/kana/hiragana_a.mp3') } */
@@ -42,6 +42,7 @@ class AudioService {
 
   async configure() {
     void tts.voices(); // browsers load these in the background: ask early
+    void wakeServer(); // a sleeping server takes a while to wake: start it now, not on the first tap
     await setAudioModeAsync({ playsInSilentMode: useSettings.getState().playInSilentMode, interruptionMode: 'duckOthers', allowsRecording: false }).catch(() => {});
   }
 
@@ -157,15 +158,15 @@ class AudioService {
     }
     const { voiceRate, voiceIds } = useSettings.getState();
     const voice = voiceIds?.[item.lang] ?? '';
-    // Someone who picked one of their device's voices gets that one.
-    if (!voice || isCloudVoice(voice)) {
-      const said = await this.cloud(item, voice, voiceRate * (slow ? SLOW : 1), turn);
-      if (turn !== this.turn || said) return null;
-    }
     const { locale } = languageById(item.lang);
     // Without waiting if possible: some browsers only allow sound in the same instant as the tap.
     const usable = voicesFor(tts.known() ?? (await tts.voices()), locale);
     if (turn !== this.turn) return null;
+    // Someone who picked one of their device's voices gets that one. With none to fall back on, Google's is worth waiting for.
+    if (!voice || isCloudVoice(voice) || !usable.length) {
+      const said = await this.cloud(item, isCloudVoice(voice) ? voice : '', voiceRate * (slow ? SLOW : 1), turn, !usable.length);
+      if (turn !== this.turn || said) return null;
+    }
     if (!usable.length) return 'no-voice';
     const chosen = usable.find((v) => v.id === voice);
     const rate = voiceRate * (slow ? SLOW : 0.95);
@@ -183,11 +184,11 @@ class AudioService {
   }
 
   /** Speaks with Google's voice. Returns false if it couldn't start, so that the device can do it instead. */
-  private async cloud(item: Speakable, voice: string, rate: number, turn: number) {
+  private async cloud(item: Speakable, voice: string, rate: number, turn: number, patient: boolean) {
     if (!serverEnabled) return false;
     const chunks = speechChunks(item.text, CLOUD_CHUNK);
     for (const [i, text] of chunks.entries()) {
-      const uri = await cloudClip(text, item.lang, voice);
+      const uri = await cloudClip(text, item.lang, voice, patient);
       if (turn !== this.turn) return true;
       // Once part of it has been said, starting again in another voice would only confuse.
       if (!uri || !(await this.clip(uri, rate, turn))) return i > 0;
@@ -261,6 +262,8 @@ class AudioService {
   }
 }
 export const audio = new AudioService();
+// Back from another app after a while: the server may have gone to sleep meanwhile.
+AppState.addEventListener('change', (s) => { if (s === 'active') void wakeServer(); });
 
 // ---------- Sound effects ----------
 const files = {
