@@ -1,0 +1,54 @@
+# Render Blueprint for the Linglo server (proxy/): the AI tutor, voice translation, speech, sign-in and sync.
+# Free: Render's free web service + a free Neon Postgres database (neon.tech) for accounts, progress and usage totals.
+# In Render: New > Blueprint, pick this repository, then fill in the values marked "sync: false" when asked.
+# Keys live only here on Render, never in the app.
+#
+# The free service sleeps after 15 minutes without traffic; the next request wakes it in about a minute.
+# Its disk is wiped when it does, which is why accounts live in the database. Cached audio is simply made again.
+services:
+  - type: web
+    name: linglo-api
+    runtime: node
+    rootDir: proxy
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /privacy
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Render's proxy adds the caller's address; without this every request seems to come from it, and rate limits hit everyone at once.
+      - key: TRUST_PROXY
+        value: "1"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # Neon connection string, postgresql://...?sslmode=require (Neon dashboard > Connect).
+      - key: DATABASE_URL
+        sync: false
+      # Google Gemini key for the tutor and voice translation.
+      - key: LINGLO_TUTOR_API_KEY
+        sync: false
+      # Google Cloud Text-to-Speech key. Leave empty to use the phone's own voices.
+      - key: GOOGLE_CLOUD_TTS_API_KEY
+        sync: false
+      # Email sign-in codes (resend.com, free plan). Without them, email sign-in is off; Google sign-in still works.
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      # Google sign-in: the Web and Android OAuth client IDs.
+      - key: GOOGLE_WEB_CLIENT_ID
+        sync: false
+      - key: GOOGLE_ANDROID_CLIENT_ID
+        sync: false
+      # This service's own address, e.g. https://linglo-api.onrender.com
+      - key: PUBLIC_URL
+        sync: false
+      # The email address shown in the privacy policy at /privacy.
+      - key: PRIVACY_CONTACT
+        sync: false

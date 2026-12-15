@@ -2,7 +2,8 @@
  * Linglo server: AI tutor, pronunciation, accounts and progress sync. Keeps every API key and prompt off the device.
  * Run: npm install && npm start   (keys go in proxy/.env; see proxy/.env.example)
  *
- * Limits live in memory and accounts in proxy/data, so run a single instance. Put HTTPS in front of it before shipping.
+ * Limits live in memory and accounts in proxy/data (or in Postgres when DATABASE_URL is set), so run a single instance.
+ * Put HTTPS in front of it before shipping.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,7 @@ import { createApp } from './app.mjs';
 import { HttpError, newSecret } from './auth.mjs';
 import { openGemini } from './gemini.mjs';
 import { aiRoutes } from './prompts.mjs';
-import { openLessons, openStore } from './store.mjs';
+import { openDbStore, openLessons, openStore } from './store.mjs';
 import { openTts } from './tts.mjs';
 import { openUsage } from './usage.mjs';
 
@@ -23,10 +24,12 @@ const PORT = Number(env.PORT ?? 8787);
 const daily = { guest: Number(env.DAILY_GUEST ?? 30), user: Number(env.DAILY_USER ?? 300), all: Number(env.DAILY_TOTAL ?? 2000) };
 
 const dir = env.DATA_DIR ?? path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
-const store = openStore(dir);
+// Hosts that wipe their disk on restart keep accounts and usage totals in Postgres; cached audio and lessons stay files and are remade.
+const db = env.DATABASE_URL ? await openDbStore(env.DATABASE_URL) : null;
+const store = db ?? openStore(dir);
 const secret = env.AUTH_SECRET || store.secret(newSecret);
 /** Monthly ceilings. The default for speech stays inside Google's free monthly allowance for Neural2 voices (1 million characters). */
-const usage = openUsage(dir, { ttsChars: Number(env.MONTHLY_TTS_CHARS || 900_000), aiCalls: Number(env.MONTHLY_AI_CALLS || 20_000) });
+const usage = openUsage(dir, { ttsChars: Number(env.MONTHLY_TTS_CHARS || 900_000), aiCalls: Number(env.MONTHLY_AI_CALLS || 20_000) }, db ? { load: () => db.read('usage'), save: (all) => db.write('usage', all) } : undefined);
 const tts = openTts({ key: env.GOOGLE_CLOUD_TTS_API_KEY, secret, dir: path.join(dir, 'audio'), usage, maxMb: Number(env.TTS_CACHE_MB || 500) });
 
 let anthropic;
@@ -74,5 +77,12 @@ async function sendCode(email, code) {
   else console.log(`Sign-in code: ${code}`);
 }
 
-createApp({ store, secret, sendCode, mailReady: !!(env.RESEND_API_KEY && env.MAIL_FROM) || env.NODE_ENV === 'production', google: { clientId: env.GOOGLE_WEB_CLIENT_ID || env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, appClients: [env.GOOGLE_ANDROID_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID].filter(Boolean), publicUrl: (env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '') }, ai: aiRoutes(ask, openLessons(path.join(dir, 'lessons'))), daily, tts, usage, adminToken: env.ADMIN_TOKEN, appleAudience: env.APPLE_AUDIENCE ?? 'app.linglo.mobile', privacy })
+const server = createApp({ store, secret, sendCode, mailReady: !!(env.RESEND_API_KEY && env.MAIL_FROM) || env.NODE_ENV === 'production', google: { clientId: env.GOOGLE_WEB_CLIENT_ID || env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, appClients: [env.GOOGLE_ANDROID_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID].filter(Boolean), publicUrl: (env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '') }, ai: aiRoutes(ask, openLessons(path.join(dir, 'lessons'))), daily, tts, usage, adminToken: env.ADMIN_TOKEN, appleAudience: env.APPLE_AUDIENCE ?? 'app.linglo.mobile', privacy })
   .listen(PORT, () => console.log(`Linglo server on http://localhost:${PORT} (tutor: ${env.LINGLO_TUTOR_API_KEY ? 'Gemini' : 'Claude'}, speech: ${env.GOOGLE_CLOUD_TTS_API_KEY ? 'Google' : 'off'})`));
+
+// Hosts stop the server when it sleeps or redeploys: save what hasn't reached the database yet first.
+for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, async () => {
+  server.close();
+  await db?.close().catch((e) => console.error('database not saved before stopping', e.message));
+  process.exit(0);
+});

@@ -7,13 +7,22 @@ import { writeAtomic } from './store.mjs';
 const WARN_AT = 0.8;
 const month = () => new Date().toISOString().slice(0, 7);
 
-/** `limits` caps counters per month, e.g. { ttsChars: 900_000 }. */
-export function openUsage(dir, limits) {
+/** Keeps the totals in `usage.json` in `dir`. */
+function fileKeeper(dir) {
   const file = path.join(dir, 'usage.json');
-  let all = {};
-  try { all = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') console.error('usage.json could not be read; counting from zero', e.message); }
+  return {
+    load() {
+      try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') console.error('usage.json could not be read; counting from zero', e.message); return {}; }
+    },
+    save(all) { try { writeAtomic(file, JSON.stringify(all, null, 1)); } catch (e) { console.error('usage.json could not be saved', e.code); } },
+  };
+}
+
+/** `limits` caps counters per month, e.g. { ttsChars: 900_000 }. `keeper` loads and saves the totals elsewhere, such as a database. */
+export function openUsage(dir, limits, keeper = fileKeeper(dir)) {
+  const all = keeper.load() ?? {};
   // The count in memory stays right if a save fails, and the next one catches up: never fail a learner's request over it.
-  const save = () => { try { writeAtomic(file, JSON.stringify(all, null, 1)); } catch (e) { console.error('usage.json could not be saved', e.code); } };
+  const save = () => keeper.save(all);
   const now = () => (all[month()] ??= {});
 
   function add(counter, n = 1) {
