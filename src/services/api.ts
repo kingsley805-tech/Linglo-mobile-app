@@ -65,6 +65,8 @@ async function send(method: string, path: string, body?: unknown, token?: string
 
 /** A free host puts the server to sleep when nobody uses it, and waking it can take a minute or two. */
 const WAKE_MS = 150_000;
+/** A request made while it sleeps can hang for good although a new one is answered at once, so keep asking afresh. */
+const KNOCK_MS = 20_000;
 /** Within this long of a reply the server is surely still awake: no need to ask again. */
 const AWAKE_FOR_MS = 5 * 60_000;
 let wakeUp: Promise<boolean> | null = null;
@@ -73,24 +75,32 @@ let heardAt = 0;
 export function wakeServer(): Promise<boolean> {
   if (!BASE) return Promise.resolve(false);
   if (Date.now() - heardAt < AWAKE_FOR_MS) return Promise.resolve(true);
-  return (wakeUp ??= (async () => {
+  return (wakeUp ??= knock().finally(() => { wakeUp = null; }));
+}
+async function knock() {
+  const end = Date.now() + WAKE_MS;
+  while (Date.now() < end) {
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), WAKE_MS);
+    const timer = setTimeout(() => ctl.abort(), KNOCK_MS);
     try {
-      const res = await fetch(`${BASE}/privacy`, { method: 'HEAD', signal: ctl.signal });
-      if (res.ok) heardAt = Date.now();
-      return res.ok;
+      const res = await fetch(`${BASE}/privacy`, { method: 'HEAD', cache: 'no-store', signal: ctl.signal });
+      if (res.ok) { heardAt = Date.now(); return true; }
+      if (res.status < 500) return false;
     } catch {
-      return false;
+      if (!ctl.signal.aborted) return false; // no connection at all: waiting won't help
     } finally {
       clearTimeout(timer);
-      wakeUp = null;
     }
-  })());
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  return false;
 }
 
 /** For the sign-in endpoints, which come before there is a session. */
-export const publicCall = async <T>(path: string, body: unknown) => (await send('POST', path, body)) as T;
+export async function publicCall<T>(path: string, body: unknown): Promise<T> {
+  await wakeServer();
+  return (await send('POST', path, body)) as T;
+}
 
 let guest: Promise<void> | null = null;
 const becomeGuest = () => (guest ??= publicCall<Session>('/auth/guest', {}).then(setSession).finally(() => { guest = null; }));

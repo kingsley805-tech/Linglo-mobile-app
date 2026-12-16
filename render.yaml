@@ -36,7 +36,8 @@ services:
       # Google Cloud Text-to-Speech key. Leave empty to use the phone's own voices.
       - key: GOOGLE_CLOUD_TTS_API_KEY
         sync: false
-      # Email sign-in codes (resend.com, free plan). Without them, email sign-in is off; Google sign-in still works.
+      # Email sign-in codes (resend.com, free plan). Without them, people can still sign up with a password, but addresses aren't
+      # confirmed and forgotten passwords can't be reset.
       - key: RESEND_API_KEY
         sync: false
       - key: MAIL_FROM

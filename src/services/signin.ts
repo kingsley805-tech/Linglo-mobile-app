@@ -141,6 +141,7 @@ export async function signOut() {
 export function signInError(e: unknown) {
   if (e instanceof GoogleProblem) return e.reason === 'play-services' ? 'Google sign-in needs Google Play services. Update them, or use your email.' : 'Google sign-in isn\'t set up for this version of the app. Please use your email.';
   if (e instanceof ApiError && e.status === 403 && e.body?.error === 'link expired') return 'That took too long. Tap Continue with Google again.';
+  if (e instanceof ApiError && e.body?.error === 'email not set up') return 'We can\'t email codes yet. Please use your password or Google.';
   switch (e instanceof ApiError ? e.status : -1) {
     case 0: return 'You seem to be offline. Check your connection and try again.';
     case 400: return 'That email address doesn\'t look right.';

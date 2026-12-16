@@ -77,8 +77,8 @@ async function sendCode(email, code) {
   else console.log(`Sign-in code: ${code}`);
 }
 
-const server = createApp({ store, secret, sendCode, mailReady: !!(env.RESEND_API_KEY && env.MAIL_FROM) || env.NODE_ENV === 'production', google: { clientId: env.GOOGLE_WEB_CLIENT_ID || env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, appClients: [env.GOOGLE_ANDROID_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID].filter(Boolean), publicUrl: (env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '') }, ai: aiRoutes(ask, openLessons(path.join(dir, 'lessons'))), daily, tts, usage, adminToken: env.ADMIN_TOKEN, appleAudience: env.APPLE_AUDIENCE ?? 'app.linglo.mobile', privacy })
-  .listen(PORT, () => console.log(`Linglo server on http://localhost:${PORT} (tutor: ${env.LINGLO_TUTOR_API_KEY ? 'Gemini' : 'Claude'}, speech: ${env.GOOGLE_CLOUD_TTS_API_KEY ? 'Google' : 'off'})`));
+const server = createApp({ store, secret, sendCode, mailReady: !!(env.RESEND_API_KEY && env.MAIL_FROM), google: { clientId: env.GOOGLE_WEB_CLIENT_ID || env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, appClients: [env.GOOGLE_ANDROID_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID].filter(Boolean), publicUrl: (env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '') }, ai: aiRoutes(ask, openLessons(path.join(dir, 'lessons'))), daily, tts, usage, adminToken: env.ADMIN_TOKEN, appleAudience: env.APPLE_AUDIENCE ?? 'app.linglo.mobile', privacy })
+  .listen(PORT, () => console.log(`Linglo server on http://localhost:${PORT} (tutor: ${env.LINGLO_TUTOR_API_KEY ? 'Gemini' : 'Claude'}, speech: ${env.GOOGLE_CLOUD_TTS_API_KEY ? 'Google' : 'off'}, accounts: ${db ? 'Postgres' : 'files on this disk'}, email codes: ${env.RESEND_API_KEY && env.MAIL_FROM ? 'on' : 'off'})`));
 
 // Hosts stop the server when it sleeps or redeploys: save what hasn't reached the database yet first.
 for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, async () => {

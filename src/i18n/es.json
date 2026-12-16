@@ -1009,5 +1009,7 @@
   "Blend it again": "Únelo otra vez",
   "Previous word": "Palabra anterior",
   "Next word": "Palabra siguiente",
-  "{{n}} of {{total}}": "{{n}} de {{total}}"
+  "{{n}} of {{total}}": "{{n}} de {{total}}",
+  "We can't email codes yet. Please use your password or Google.": "Todavía no podemos enviar códigos por correo. Usa tu contraseña o Google.",
+  "Connecting… This can take a minute or two the first time.": "Conectando… La primera vez puede tardar un par de minutos."
 }

@@ -38,6 +38,16 @@ function limiter() {
   };
 }
 
+/**
+ * Who is calling, for the rate limits. Render always has Cloudflare in front, which sets cf-connecting-ip itself; the last
+ * address in x-forwarded-for may be one of their own machines there, and then everyone would share one limit.
+ */
+export function callerIp(req, env = process.env) {
+  const cloudflare = env.TRUST_PROXY && env.RENDER && String(req.headers['cf-connecting-ip'] ?? '').trim();
+  // Behind another reverse proxy every request seems to come from it; with TRUST_PROXY=1, use the address it appended.
+  return cloudflare || (env.TRUST_PROXY && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1).trim()) || req.socket.remoteAddress || '';
+}
+
 async function readJson(req, max) {
   let size = 0;
   const chunks = [];
@@ -79,8 +89,9 @@ export function createApp({ store, secret, sendCode, ai, daily, tts, dailyClips 
     return who;
   };
 
+  // Mobile networks put many people behind one address, so limits per address leave room for that.
   const routes = {
-    'POST /auth/guest': (ip) => { limit(`guest:${ip}`, 10, HOUR); return auth.guest(); },
+    'POST /auth/guest': (ip) => { limit(`guest:${ip}`, 60, HOUR); return auth.guest(); },
     'POST /auth/email/start': async (ip, req) => {
       const { email } = await readJson(req, MAX_BODY);
       limit(`mail:${ip}`, 10, HOUR);
@@ -90,7 +101,7 @@ export function createApp({ store, secret, sendCode, ai, daily, tts, dailyClips 
     'POST /auth/email/verify': async (ip, req) => { limit(`verify:${ip}`, 30, HOUR); const b = await readJson(req, MAX_BODY); return auth.emailVerify(b.email, b.code); },
     'POST /auth/password/register': async (ip, req) => {
       const b = await readJson(req, MAX_BODY);
-      limit(`register:${ip}`, 10, HOUR);
+      limit(`register:${ip}`, 30, HOUR);
       limit(`mail:${String(b.email).trim().toLowerCase()}`, 5, HOUR);
       return auth.register(b);
     },
@@ -170,8 +181,7 @@ export function createApp({ store, secret, sendCode, ai, daily, tts, dailyClips 
     };
     if (req.method === 'OPTIONS') return send(204);
     try {
-      // Behind a reverse proxy every request seems to come from it; with TRUST_PROXY=1, use the address it appended.
-      const ip = (process.env.TRUST_PROXY && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1).trim()) || req.socket.remoteAddress || '';
+      const ip = callerIp(req);
       const url = (req.url ?? '').split('?')[0];
       const name = `${req.method} ${url}`;
       const clipId = /^\/audio\/([0-9a-f]{64})\.mp3$/.exec(url)?.[1];
@@ -184,7 +194,7 @@ export function createApp({ store, secret, sendCode, ai, daily, tts, dailyClips 
       }
       if (privacy && (name === 'GET /privacy' || name === 'HEAD /privacy')) {
         limit(`page:${ip}`, 120, MINUTE);
-        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=3600', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" });
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'access-control-allow-origin': originFor(req), vary: 'origin', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=3600', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" });
         res.end(req.method === 'HEAD' ? undefined : privacy);
         return;
       }

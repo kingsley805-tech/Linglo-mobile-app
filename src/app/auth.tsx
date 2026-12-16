@@ -23,6 +23,8 @@ const SKY = ['#2E1F8F', '#5B4AD6', '#8A4FD0'] as const;
 const HELLOS = ['Hello', '¡Hola!', 'Bonjour', 'こんにちは', '안녕!', 'Ciao', '你好', 'Olá', 'مرحبا', 'Hallo'];
 const WORD_MS = 1900;
 const MIN_PASSWORD = 8;
+/** Longer than this and the server was probably asleep: say so. */
+const SLOW_MS = 5000;
 const WIDE = 860;
 
 /** `forgot` asks for the address; `code` finishes a new account or a new password. */
@@ -114,6 +116,7 @@ function Form() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState<'' | 'google' | 'apple' | 'form'>(params.ticket ? 'google' : '');
   const [error, setError] = useState(params.google === 'failed' ? 'Google sign-in didn\'t work. Please try again.' : '');
+  const [slow, setSlow] = useState(false);
   const [apple, setApple] = useState(false);
   const [link, setLink] = useState<GoogleLink | null>(null);
   const [linkByCode, setLinkByCode] = useState(false);
@@ -132,6 +135,7 @@ function Form() {
   const run = async (what: typeof busy, job: () => Promise<SignedIn | null>) => {
     setBusy(what);
     setError('');
+    const timer = setTimeout(() => setSlow(true), SLOW_MS);
     try {
       const done = await job();
       if (done) { haptic.success(); enter(done); }
@@ -139,7 +143,7 @@ function Form() {
       if (e instanceof NeedsLink) { startLink(e.link); return; }
       haptic.error();
       setError(signInError(e));
-    } finally { setBusy(''); }
+    } finally { clearTimeout(timer); setSlow(false); setBusy(''); }
   };
   const startLink = (l: GoogleLink) => {
     setLink(l);
@@ -225,7 +229,7 @@ function Form() {
         {mode === 'code' && from === 'forgot' && passField}
       </>}
       <Animated.View layout={LinearTransition} style={{ gap: 12 }}>
-        <View accessibilityLiveRegion="polite">{!!error && <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: c.accentSoft, borderRadius: 16, padding: 12 }}><Ionicons name="alert-circle" size={20} color={c.dangerText} /><T v="small" color="dangerText" style={{ flex: 1 }}>{t(error)}</T></View>}</View>
+        <View accessibilityLiveRegion="polite">{slow && <T v="small" center color="inkSoft">{t('Connecting… This can take a minute or two the first time.')}</T>}{!!error && <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: c.accentSoft, borderRadius: 16, padding: 12 }}><Ionicons name="alert-circle" size={20} color={c.dangerText} /><T v="small" color="dangerText" style={{ flex: 1 }}>{t(error)}</T></View>}</View>
         {main && !!syncOwner() && <T v="small" color="warningText">{t('This device has progress from an account. Signing in with a different account replaces it.')}</T>}
         <Button title={mode === 'link' ? t('Link Google and continue') : mode === 'up' ? t('Start speaking') : mode === 'in' ? t('Log in') : mode === 'forgot' ? t('Email me a code') : from === 'forgot' ? t('Save new password') : t('Create my account')} loading={busy === 'form'} disabled={!!busy && busy !== 'form'} onPress={submit} />
         {main ? <Pressable accessibilityRole="button" onPress={guest} hitSlop={8} style={{ alignSelf: 'center', padding: 8 }}><T v="label" color="inkSoft">{t('Continue as guest')}</T></Pressable>

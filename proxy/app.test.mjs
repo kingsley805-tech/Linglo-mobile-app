@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { SignJWT, generateKeyPair } from 'jose';
-import { createApp } from './app.mjs';
+import { callerIp, createApp } from './app.mjs';
 import { openAuth } from './auth.mjs';
 import { openGemini } from './gemini.mjs';
 import { openGoogle } from './google.mjs';
@@ -275,6 +275,13 @@ test('passwords: a new account needs the emailed code, then the password works a
   assert.equal((await post('login', { email, password: 'first password' })).status, 403);
   for (let i = 0; i < 12; i++) await post('login', { email: 'x@example.com', password: 'guess' });
   assert.equal((await post('login', { email: 'x@example.com', password: 'guess' })).status, 429);
+});
+
+test('rate limits count the real caller, and believe proxy headers only where a proxy sets them', () => {
+  const req = { headers: { 'cf-connecting-ip': '1.1.1.1', 'x-forwarded-for': '9.9.9.9, 2.2.2.2' }, socket: { remoteAddress: '3.3.3.3' } };
+  assert.equal(callerIp(req, { TRUST_PROXY: '1', RENDER: 'true' }), '1.1.1.1');
+  assert.equal(callerIp(req, { TRUST_PROXY: '1' }), '2.2.2.2');
+  assert.equal(callerIp(req, {}), '3.3.3.3');
 });
 
 test('passwords without email: whoever later proves the address is theirs takes it back from a squatter', async () => {

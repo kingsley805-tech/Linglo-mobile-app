@@ -23,7 +23,10 @@ const NOBODY = hashPassword(randomUUID());
 const cleanName = (x) => (typeof x === 'string' ? x.replace(/[\p{C}<>]/gu, '').trim().slice(0, 40) : '');
 const cleanEmail = (x) => String(x ?? '').trim().toLowerCase();
 
-/** `mailReady`: codes really reach people. Without it, which is for development only, new accounts skip the emailed code. */
+/**
+ * `mailReady`: codes really reach people. Without it new accounts open straight away, marked unverified: whoever later
+ * proves the address is theirs, with Google or an emailed code, takes the account over.
+ */
 export function openAuth({ secret, store, sendCode, mailReady = true, appleAudience, appleKeys }) {
   const key = new TextEncoder().encode(secret);
   const codes = new Map(); // email -> { hash, expires, tries }
